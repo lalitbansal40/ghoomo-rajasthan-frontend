@@ -1,0 +1,67 @@
+# Rebuild the site every night, so the fares on the pages are the backend's fares.
+#
+# Why (12 Dec 2026): the backend fares changed on 8 Dec, but the pages built on 28 Nov kept the
+# old ones — the pages' 24 h `revalidate` refreshes nothing on Amplify. Only a build re-reads the
+# fares (amplify.yml clears the fetch cache first). See src/lib/api.ts.
+#
+#   rebuild  03:00 IST  POST to the Amplify incoming webhook (secret AMPLIFY_WEBHOOK_URL_GHOOMO).
+#                       Without the secret it says so and stops, green — nothing is built.
+#   drift    04:00 IST  `npm run prices:drift` against the live site: every route and place page
+#                       vs the public API. A mismatch fails the run (GitHub emails the owner).
+#
+# Run by hand: Actions → "Rebuild daily" → Run workflow → rebuild; ~20 min later, again → drift.
+name: Rebuild daily
+
+on:
+  schedule:
+    - cron: '30 21 * * *' # 03:00 IST — rebuild
+    - cron: '30 22 * * *' # 04:00 IST — price drift check (the build takes ~15 min)
+  workflow_dispatch:
+    inputs:
+      job:
+        description: What to run
+        type: choice
+        options: [rebuild, drift]
+        default: rebuild
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-daily
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.event.schedule == '30 21 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'rebuild')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start an Amplify build
+        env:
+          AMPLIFY_WEBHOOK_URL: ${{ secrets.AMPLIFY_WEBHOOK_URL_GHOOMO }}
+        run: |
+          if [ -z "$AMPLIFY_WEBHOOK_URL" ]; then
+            echo "::warning title=No rebuild::Secret AMPLIFY_WEBHOOK_URL_GHOOMO is not set, so no build was started and the fares on the site stay as they are. Owner: Amplify console → app d371x1lvh7vmsp → Hosting → Build settings → Incoming webhooks → Create webhook (branch main), then GitHub → Settings → Secrets and variables → Actions → New repository secret AMPLIFY_WEBHOOK_URL_GHOOMO = that URL."
+            exit 0
+          fi
+          curl -fsS --retry 2 --max-time 30 -X POST -H 'Content-Type: application/json' -d '{}' "$AMPLIFY_WEBHOOK_URL" -o /dev/null
+          echo "Amplify build started for branch main."
+
+  drift:
+    if: github.event.schedule == '30 22 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'drift')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The script reads only src/content (plain .ts, no packages) and fetch — no npm ci needed.
+      - name: Live page prices vs the API
+        env:
+          # The custom domain was mid-DNS-change on 12 Dec 2026; set the repo variable
+          # GHOOMO_BASE_URL=https://ghoomorajasthan.com once it serves this app.
+          BASE_URL: ${{ vars.GHOOMO_BASE_URL || 'https://main.d371x1lvh7vmsp.amplifyapp.com' }}
+          API_URL: https://api.hellomycabs.com/api/v1
+        run: npm run prices:drift
