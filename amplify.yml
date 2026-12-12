@@ -7,7 +7,12 @@
 # ⚠️ Next.js 16: Amplify documents support "up through Next.js 15". It builds standard Next
 # output and runs it, but treat a build failure after a Next upgrade as expected.
 # ⚠️ On-demand ISR (revalidatePath/Tag from a request) purges nothing on Amplify, and streaming
-# loading.tsx skeletons do not show — pages refresh on their `revalidate` timer instead.
+# loading.tsx skeletons do not show.
+# ⚠️ The pages' `revalidate = 86400` does NOT refresh fares on Amplify either. Measured 12 Dec
+# 2026: the backend fares changed on 8 Dec, and the HTML built on 28 Nov was still served four
+# days later (x-nextjs-cache HIT/STALE; /cab/jaipur-to-delhi ₹2,800 against ₹3,200 in the API).
+# Fares are refreshed by a BUILD: .github/workflows/rebuild-daily.yml calls this app's incoming
+# webhook every night, and `npm run prices:drift` checks the live pages against the API after it.
 version: 1
 frontend:
   phases:
@@ -20,6 +25,11 @@ frontend:
         - npm ci
         # Put back the build cache saved outside the deploy (see the build phase).
         - if [ -d .next-cache ]; then mkdir -p .next && rm -rf .next/cache && mv .next-cache .next/cache; fi
+        # Fares must be read from the API at every build. A restored fetch cache hands the build
+        # the API answers of the last build (good for 24 h under `revalidate`), so a rebuild after
+        # a fare change could print the old fares (stale live fares, 12 Dec 2026). The Turbopack
+        # and image caches stay.
+        - rm -rf .next/cache/fetch-cache
     build:
       commands:
         # env.ts throws on a missing NEXT_PUBLIC_SITE_URL, so a half-configured environment

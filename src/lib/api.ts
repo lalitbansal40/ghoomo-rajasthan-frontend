@@ -6,8 +6,11 @@ import { env } from './env';
  * auth. Server-side only (server components), so the HTML already carries the prices.
  *
  * Copied in part from hellomycabs.com (src/lib/api.ts) on 16 Oct 2026: the shapes and the
- * reads the route pages need. Booking, OTP and reviews come in Phase 4. Responses are cached
- * for a day — fares change rarely.
+ * reads the route pages need. Booking, OTP and reviews come in Phase 4. Responses carry a
+ * day's `revalidate`, but on Amplify that refreshes nothing: on 12 Dec 2026 the pages built on
+ * 28 Nov still showed the fares from before the 8 Dec change. The fares on a page are the ones
+ * read at its last BUILD — the nightly rebuild (.github/workflows/rebuild-daily.yml, with the
+ * fetch cache cleared in amplify.yml) keeps them current, and `npm run prices:drift` checks.
  *
  * ⚠️ No retry loop here (hellomycabs.com measured why it cannot work during a build): ask
  * for all fares in ONE request (/fares/all) instead of one per route.
@@ -242,7 +245,7 @@ export const api = {
 /**
  * The same reads, but never throwing: null when the backend cannot be reached or says no.
  * A page shows "fare on WhatsApp" for a null — a build never fails on the backend, and the
- * next revalidate (a day) brings the fare back. No retry: a retry during a build only
+ * next build (nightly, see the header) brings the fare back. No retry: a retry during a build only
  * multiplies the load on a backend that is already struggling (hellomycabs.com, measured).
  */
 const orNull = <T>(p: Promise<T>): Promise<T | null> => p.catch(() => null);

@@ -8,7 +8,8 @@ export { isHeldPair };
  * Every cab route Ghoomo Rajasthan has a page for — /cab/<slug> and /hi/cab/<slug>.
  *
  * The list lives in code, not in a backend call, so the pages are built even when the
- * backend is down at build time (the fares then say "on WhatsApp" until the next revalidate).
+ * backend is down at build time (the fares then say "on WhatsApp" until the next build — the
+ * nightly rebuild; `revalidate` does not refresh on Amplify, lib/api.ts).
  *
  *   · Every route Hello My Cab publishes (owner, 16 Oct 2026: "jo 90 routes … wo sab"):
  *     hmc.generated.ts, refreshed by `npm run routes:sync`.
