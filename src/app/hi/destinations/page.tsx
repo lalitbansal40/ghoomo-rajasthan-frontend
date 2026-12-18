@@ -1,11 +1,13 @@
 // Hindi of (en)/destinations — owner to read; keep in step with the English.
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PLACES } from '@/content/places';
 import { DestinationsList } from '../../_destinations/DestinationsList';
 
+// "rajasthan me ghumne ki jagah" (SEO plan 18 Dec 2026): the count is the places we have pages for.
 export const metadata: Metadata = {
-  title: 'राजस्थान घूमने की जगहें, इलाक़े के हिसाब से',
-  description: 'राजस्थान की हर देखने लायक जगह, इलाक़े के हिसाब से — क्या देखें, कब जाएँ, कितने दिन, और वहाँ ले जाने के लिए ड्राइवर के साथ गाड़ी।',
+  title: { absolute: `राजस्थान में घूमने की ${PLACES.length} जगहें: क़िले, झीलें और मंदिर` },
+  description: `राजस्थान में घूमने की ${PLACES.length} जगहें, इलाक़े के हिसाब से — जयपुर, उदयपुर, जैसलमेर से खाटू श्याम जी तक। क्या देखें, कब जाएँ, कितने दिन और गाड़ी।`,
   ...pageMetadata('/destinations', 'hi'),
 };
 

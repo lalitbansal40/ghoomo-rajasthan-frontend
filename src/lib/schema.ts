@@ -12,12 +12,20 @@ import { photo } from '@/content/photos';
  */
 const abs = (path: string) => new URL(path, env.siteUrl).toString();
 
+/**
+ * The other ways people write the brand — "ghumo rajasthan" is the most searched spelling, and
+ * Hindi searchers type "घूमो राजस्थान" (SEO plan 18 Dec 2026, P1-6). Same list on the site and
+ * the agency, so Google reads them as one name.
+ */
+export const BRAND_ALTERNATE_NAMES = ['Ghumo Rajasthan', 'घूमो राजस्थान'];
+
 export function travelAgencyJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
     '@id': abs('/#agency'),
     name: brand.name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url: abs('/'),
     logo: abs('/brand/icon-512.png'),
     image: abs('/opengraph-image.png'),
@@ -42,6 +50,7 @@ export function websiteJsonLd(locale: Locale) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: brand.name,
+    alternateName: BRAND_ALTERNATE_NAMES,
     url: abs(localePath('/', locale)),
     inLanguage: LANG_TAG[locale].hreflang,
     publisher: { '@id': abs('/#agency') },

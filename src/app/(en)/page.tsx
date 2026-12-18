@@ -2,11 +2,12 @@ import { sitePhotos } from '@/lib/site-photos';
 import type { Metadata } from 'next';
 import { baseMetadata, pageMetadata } from '@/lib/seo';
 import { Home } from '../_home/Home';
+import { PLACES } from '@/content/places';
 
 const homeMetadata: Metadata = {
-  title: { absolute: 'Ghoomo Rajasthan — Rajasthan tour packages with car & driver' },
+  title: { absolute: 'Ghoomo Rajasthan: Rajasthan Tour Packages & Cabs with Driver' },
   description:
-    'Rajasthan tours — Jaipur, Udaipur, Jodhpur, Jaisalmer — with one car and a driver who knows the road. Day-by-day plans, the price before you go.',
+    `Ghoomo (Ghumo) Rajasthan: Rajasthan tours by car with a driver — Jaipur, Udaipur, Jodhpur, Jaisalmer — one-way cabs between cities and guides to ${PLACES.length} places.`,
   ...pageMetadata('/', 'en'),
 };
 
