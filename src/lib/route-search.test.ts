@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { routeSearchDescription, routeSearchTitle } from './route-search.ts';
+
+const len = (s: string | null) => [...(s ?? '')].length;
+
+test('Hindi title: km and the lowest fare, as the backend gave them', () => {
+  assert.equal(routeSearchTitle({ from: 'जयपुर', to: 'दिल्ली', km: 306, measured: false, fare: '₹3,200', locale: 'hi' }), 'जयपुर से दिल्ली कैब/टैक्सी: लगभग 306 किमी, ₹3,200 से');
+  assert.equal(routeSearchTitle({ from: 'जयपुर', to: 'दिल्ली', km: 306, measured: true, fare: '₹3,200', locale: 'hi' }), 'जयपुर से दिल्ली कैब/टैक्सी: 306 किमी, ₹3,200 से');
+});
+
+test('English title: Taxi, km, One Way and the fare, with the brand only when it fits', () => {
+  assert.equal(routeSearchTitle({ from: 'Kota', to: 'Jaipur', km: 246, measured: false, fare: '₹2,950', locale: 'en' }), 'Kota to Jaipur Taxi: 246 km, One Way from ₹2,950');
+  assert.equal(routeSearchTitle({ from: 'Kota', to: 'Bundi', km: 36, measured: false, fare: '₹9', locale: 'en' }), 'Kota to Bundi Taxi: 36 km, One Way from ₹9');
+  assert.equal(routeSearchTitle({ from: 'Abu', to: 'Pali', km: 9, measured: false, fare: '₹9', locale: 'en' }), 'Abu to Pali Taxi: 9 km, One Way from ₹9 · Ghoomo Rajasthan');
+});
+
+test('a long name drops its bracket before the wording shrinks; nothing passes 60', () => {
+  const t = routeSearchTitle({ from: 'जयपुर', to: 'रणथंभौर (सवाई माधोपुर)', km: 180, measured: false, fare: '₹2,500', locale: 'hi' });
+  assert.equal(t, 'जयपुर से रणथंभौर कैब/टैक्सी: लगभग 180 किमी, ₹2,500 से');
+  for (const locale of ['en', 'hi'] as const) {
+    const long = routeSearchTitle({ from: 'Delhi Airport (Indira Gandhi International)', to: 'Ranthambore (Sawai Madhopur)', km: 1234.5, measured: false, fare: '₹12,345', locale });
+    assert.ok(long === null || len(long) <= 60, long ?? '');
+  }
+});
+
+test('no km and no fare: no title of numbers, the caller keeps its own', () => {
+  assert.equal(routeSearchTitle({ from: 'Jaipur', to: 'Delhi', km: null, measured: false, fare: null, locale: 'en' }), null);
+  assert.equal(routeSearchTitle({ from: 'जयपुर', to: 'दिल्ली', km: null, measured: false, fare: null, locale: 'hi' }), null);
+  assert.equal(routeSearchTitle({ from: 'Jaipur', to: 'Delhi', km: 306, measured: false, fare: null, locale: 'en' }), 'Jaipur to Delhi Taxi: 306 km, One Way · Ghoomo Rajasthan');
+  assert.equal(routeSearchTitle({ from: 'जयपुर', to: 'दिल्ली', km: null, measured: false, fare: '₹3,200', locale: 'hi' }), 'जयपुर से दिल्ली कैब/टैक्सी: ₹3,200 से');
+});
+
+test('descriptions: lower-case "about", only what the page has, at most 155', () => {
+  const en = routeSearchDescription({ from: 'Kota', to: 'Jaipur', km: 246, measured: false, fare: '₹2,950', locale: 'en', onTheWay: true, roundTrip: true });
+  assert.equal(en, 'Kota to Jaipur cab, one way: about 246 km by road, from ₹2,950. See the fare for every car before you book, sights on the way, tolls and the round trip.');
+  const bare = routeSearchDescription({ from: 'Kota', to: 'Jaipur', km: 246, measured: false, fare: '₹2,950', locale: 'en', onTheWay: false, roundTrip: false });
+  assert.ok(bare && !bare.includes('sights') && !bare.includes('round trip'), bare ?? '');
+  const hi = routeSearchDescription({ from: 'जयपुर', to: 'दिल्ली', km: 306, measured: false, fare: '₹3,200', locale: 'hi', onTheWay: true, roundTrip: true });
+  assert.equal(hi, 'जयपुर से दिल्ली कैब: लगभग 306 किमी, किराया ₹3,200 से — हर गाड़ी का किराया पहले देखें। रास्ते में क्या देखें, टोल और व्हाट्सऐप पर बुकिंग।');
+  assert.ok(len(hi) <= 155 && len(en) <= 155);
+  assert.equal(routeSearchDescription({ from: 'Kota', to: 'Jaipur', km: 246, measured: false, fare: null, locale: 'en', onTheWay: true, roundTrip: true }), null);
+});

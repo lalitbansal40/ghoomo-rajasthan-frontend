@@ -11,9 +11,10 @@ import { cityName, routeEndName } from '@/content/cities';
 import { PLACES, placeForCity } from '@/content/places';
 import { region } from '@/content/regions';
 import { pkgIn } from '@/content/packages';
-import { cheapest, type OnewayView } from '@/lib/fares';
+import { cheapest, type OnewayView, type RoundtripView } from '@/lib/fares';
 import { routeFares } from '@/lib/route-fares';
 import { distanceCopy } from '@/lib/distance-copy';
+import { routeSearchDescription } from '@/lib/route-search';
 import { routeFaq } from '@/lib/route-faq';
 import { bookRouteLink } from '@/lib/book';
 import { brand } from '@/lib/site';
@@ -48,15 +49,32 @@ export function routeNames(route: GhoomoRoute, locale: Locale) {
 
 export { routeIndexable } from '@/content/routes/indexable';
 
-/** A route's search-result line: the distance and the lowest fare when known, then its own first words. */
-export function routeDescription(route: GhoomoRoute, oneway: OnewayView | null, locale: Locale): string {
+/**
+ * A route's search-result line: the backend's km and lowest fare first, then what the page has
+ * (lib/route-search.ts, SEO plan 18 Dec 2026 P1-2). With no fare, the older line: the distance
+ * when known, then the road's own first words.
+ */
+export function routeDescription(route: GhoomoRoute, oneway: OnewayView | null, locale: Locale, roundtrip: RoundtripView | null = null): string {
   const { from, to } = routeNames(route, locale);
-  const text = ROUTE_TEXT[routeKey(route.pickup, route.drop)]?.[locale].intro[0];
+  const words = ROUTE_TEXT[routeKey(route.pickup, route.drop)]?.[locale];
+  const text = words?.intro[0];
   const low = cheapest(oneway);
+  const numbered = routeSearchDescription({
+    from,
+    to,
+    km: oneway?.km ?? null,
+    measured: oneway?.distanceMeasured === true,
+    fare: low ? formatRupees(low.rupees) : null,
+    locale,
+    // Only what the page shows: "On the way" where the road has it written, the round trip where it is priced.
+    onTheWay: !!words?.onTheWay?.length,
+    roundTrip: !!roundtrip?.rows.some((r) => !r.van),
+  });
+  if (numbered) return numbered;
   const facts =
     locale === 'hi'
       ? [`${from} से ${to} कैब`, oneway?.km ? distanceCopy(oneway.km, locale, oneway.distanceMeasured) : null, low ? `${formatRupees(low.rupees)} से` : null]
-      : [`${from} to ${to} cab`, oneway?.km ? distanceCopy(oneway.km, locale, oneway.distanceMeasured) : null, low ? `from ${formatRupees(low.rupees)}` : null];
+      : [`${from} to ${to} cab`, oneway?.km ? distanceCopy(oneway.km, locale, oneway.distanceMeasured, true) : null, low ? `from ${formatRupees(low.rupees)}` : null];
   const lead = facts.filter(Boolean).join(', ') + (locale === 'hi' ? '। ' : '. ');
   const tail = text ?? dict(locale).route.dataOnly(from, to);
   const all = lead + tail;
