@@ -34,3 +34,12 @@ test('both languages are whole', () => {
 test('a photo named is a photo we have', () => {
   for (const p of PLACES) if (p.photo) assert.ok(photo(p.photo), `${p.slug}: ${p.photo}`);
 });
+
+test('"where it is": both languages or neither, and never a number (km come from the backend)', () => {
+  for (const p of PLACES) {
+    assert.equal(!!p.en.where, !!p.hi.where, `${p.slug}: where in one language only`);
+    for (const t of [p.en, p.hi]) if (t.where) assert.ok(!/[0-9०-९]/.test(t.where), `${p.slug}: a number in where`);
+  }
+  // The district is not certain since the 2023–24 changes: no line rather than a wrong one.
+  for (const slug of ['neemrana', 'bhangarh']) assert.equal(PLACES.find((p) => p.slug === slug)?.en.where, undefined, slug);
+});

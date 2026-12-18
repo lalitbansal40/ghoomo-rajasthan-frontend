@@ -15,6 +15,7 @@ export const mehandipurBalaji: Place = {
   en: {
     name: 'Mehandipur Balaji',
     line: 'The Hanuman temple of Dausa district',
+    where: 'Mehandipur Balaji is in Dausa district in eastern Rajasthan, near the Jaipur–Agra highway.',
     intro: [
       'Mehandipur Balaji, in the hills of Dausa district, is a temple of Hanuman with Pret Raj and Bhairav, visited by devotees from across north India who come seeking relief from troubles of the mind and spirit.',
       'It is a place of deep faith and strong feeling; visitors are expected to follow the temple’s customs, which the priests and the shopkeepers outside will explain.',
@@ -37,6 +38,7 @@ export const mehandipurBalaji: Place = {
   hi: {
     name: 'मेहंदीपुर बालाजी',
     line: 'दौसा ज़िले का हनुमान मंदिर',
+    where: 'मेहंदीपुर बालाजी पूर्वी राजस्थान के दौसा ज़िले में, जयपुर–आगरा हाईवे के पास है।',
     intro: [
       'दौसा ज़िले की पहाड़ियों में मेहंदीपुर बालाजी हनुमान जी का मंदिर है, प्रेतराज सरकार और भैरव बाबा के साथ। उत्तर भारत भर से भक्त यहाँ मन और आत्मा के संकट से मुक्ति माँगने आते हैं।',
       'ये गहरी श्रद्धा और भावना की जगह है; यहाँ मंदिर के नियमों का पालन करना होता है, जो पुजारी और बाहर के दुकानदार बता देते हैं।',

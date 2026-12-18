@@ -125,7 +125,13 @@ export const en = {
     toursHere: 'Tours that go here',
     safariHere: 'Desert safari here',
     safariLine: 'Camel rides, jeep safaris and a night in a camp.',
-    nearby: 'Nearby',
+    nearby: (name: string) => `Places to visit near ${name}`,
+    /** The first question on a place with a `where` line (SEO plan 18 Dec 2026, P1-3). */
+    whereQ: (name: string) => (/ and /.test(name) ? `Where are ${name}?` : `Where is ${name}?`),
+    /** How far by road, from the backend's km for the first road here (P1-4); never a guess. */
+    farQ: (from: string, to: string) => `How far is ${to} from ${from}?`,
+    farA: (distance: string, from: string, to: string) =>
+      `${distance} from ${from}. It can vary a little with the route and the pickup point; the fare for every car is on our ${from} to ${to} cab page.`,
     questions: (name: string) => `Questions about ${name}`,
     bookMessage: (name: string) => `Namaste, I want to visit ${name}. Date: ___ , people: ___`,
     plan: 'Plan this trip',

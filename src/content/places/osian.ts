@@ -13,6 +13,7 @@ export const osian: Place = {
   en: {
     name: 'Osian',
     line: 'Old temples and the first dunes north of Jodhpur',
+    where: 'Osian is an old temple town north of Jodhpur, at the edge of the Thar desert.',
     intro: [
       'Osian was a great trading town on the desert caravan routes, and its merchants left behind one of the finest groups of early temples in Rajasthan — Hindu and Jain, carved more than a thousand years ago.',
       'Today it is also the nearest place to Jodhpur for the dunes: camel rides and desert camps begin at the edge of the village.',
@@ -37,6 +38,7 @@ export const osian: Place = {
   hi: {
     name: 'ओसियां',
     line: 'जोधपुर के उत्तर में पुराने मंदिर और पहले टीले',
+    where: 'ओसियां जोधपुर शहर के उत्तर में, थार रेगिस्तान के किनारे बसा पुराना मंदिरों वाला क़स्बा है।',
     intro: [
       'ओसियां रेगिस्तान के कारवाँ रास्तों पर बड़ा व्यापारिक शहर था, और इसके व्यापारी राजस्थान के सबसे सुंदर प्राचीन मंदिरों का एक समूह छोड़ गए — हिंदू और जैन, हज़ार साल से ज़्यादा पुरानी नक्काशी के साथ।',
       'आज ये जोधपुर से टीलों के लिए सबसे पास की जगह भी है: गाँव के किनारे से ऊँट की सवारी और रेगिस्तानी कैंप शुरू होते हैं।',

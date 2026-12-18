@@ -13,6 +13,7 @@ export const alwar: Place = {
   en: {
     name: 'Alwar and Sariska',
     line: 'A hill fort, a palace on the tank, and a tiger reserve',
+    where: 'Alwar and Sariska are in Alwar district in north-east Rajasthan, in the Aravalli hills north-east of Jaipur.',
     intro: [
       'Alwar is the first big Rajasthani town on the road from Delhi, and it is greener than most: the Aravalli hills close round it, with Bala Quila on the ridge above and the City Palace and its tank below.',
       'Just south is Sariska, a tiger reserve of dry forest and old temples, and the lake palace at Siliserh. Bhangarh is on the far side of the reserve.',
@@ -38,6 +39,7 @@ export const alwar: Place = {
   hi: {
     name: 'अलवर और सरिस्का',
     line: 'पहाड़ी क़िला, तालाब पर महल, और बाघ अभयारण्य',
+    where: 'अलवर और सरिस्का उत्तर-पूर्वी राजस्थान के अलवर ज़िले में, अरावली की पहाड़ियों में, जयपुर के उत्तर-पूर्व में हैं।',
     intro: [
       'दिल्ली से आते रास्ते पर अलवर पहला बड़ा राजस्थानी शहर है, और ज़्यादातर से हरा: अरावली की पहाड़ियाँ इसे घेरती हैं, ऊपर पहाड़ी पर बाला क़िला, नीचे सिटी पैलेस और उसका तालाब।',
       'ठीक दक्षिण में सरिस्का है, सूखे जंगल और पुराने मंदिरों वाला बाघ अभयारण्य, और सिलीसेढ़ की झील पर महल। अभयारण्य के उस पार भानगढ़ है।',

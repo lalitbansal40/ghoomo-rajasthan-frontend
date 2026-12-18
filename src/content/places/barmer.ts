@@ -13,6 +13,7 @@ export const barmer: Place = {
   en: {
     name: 'Barmer',
     line: 'Kiradu’s temples and the crafts of the Thar',
+    where: 'Barmer is in western Rajasthan, south of Jaisalmer, towards the Pakistan border.',
     intro: [
       'Barmer, deep in the Thar, is known for its crafts more than its monuments: block-printed ajrakh cloth, embroidery, woodwork and rugs, made in the villages around it.',
       'Outside the town are the ruined temples of Kiradu, carved with a richness that has earned them the name "the Khajuraho of Rajasthan".',
@@ -36,6 +37,7 @@ export const barmer: Place = {
   hi: {
     name: 'बाड़मेर',
     line: 'किराडू के मंदिर और थार की कारीगरी',
+    where: 'बाड़मेर पश्चिमी राजस्थान में, जैसलमेर के दक्षिण में, पाकिस्तान सीमा की ओर है।',
     intro: [
       'थार के बीच बाड़मेर अपनी इमारतों से ज़्यादा अपनी कारीगरी के लिए जाना जाता है: ब्लॉक-प्रिंट अजरक, कढ़ाई, लकड़ी का काम और दरियाँ, जो आस-पास के गाँवों में बनती हैं।',
       'शहर के बाहर किराडू के खंडहर मंदिर हैं, इतनी समृद्ध नक्काशी के साथ कि इन्हें "राजस्थान का खजुराहो" कहा जाता है।',

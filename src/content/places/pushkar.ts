@@ -14,6 +14,7 @@ export const pushkar: Place = {
   en: {
     name: 'Pushkar',
     line: 'The holy lake and its ghats',
+    where: 'Pushkar is in Ajmer district, north-west of Ajmer city, across the Nag Pahar hill.',
     intro: [
       'Pushkar is a small town round a sacred lake, ringed by ghats where pilgrims bathe and the evening aarti is sung. It is one of the holiest places in Hinduism, and the temple of Lord Brahma here is among the very few in India.',
       'It is a town to walk in — the market street, the ghats at sunset, the hill temples above. Pushkar is a vegetarian town; meat, eggs and alcohol are not served. On the edge of town the sand begins, and camel rides go out at dusk.',
@@ -39,6 +40,7 @@ export const pushkar: Place = {
   hi: {
     name: 'पुष्कर',
     line: 'पवित्र झील और उसके घाट',
+    where: 'पुष्कर अजमेर ज़िले में, अजमेर शहर के उत्तर-पश्चिम में, नाग पहाड़ के उस पार है।',
     intro: [
       'पुष्कर एक पवित्र झील के चारों ओर बसा छोटा शहर है, घाटों से घिरा, जहाँ श्रद्धालु स्नान करते हैं और शाम की आरती गाई जाती है। ये हिंदू धर्म के सबसे पवित्र स्थानों में से है, और यहाँ ब्रह्मा जी का मंदिर भारत के गिने-चुने ब्रह्मा मंदिरों में है।',
       'ये पैदल घूमने का शहर है — बाज़ार की गली, सूर्यास्त पर घाट, ऊपर पहाड़ियों के मंदिर। पुष्कर शाकाहारी शहर है; यहाँ मांस, अंडा और शराब नहीं मिलते। शहर के किनारे रेत शुरू होती है, और शाम को ऊँट की सवारी निकलती है।',

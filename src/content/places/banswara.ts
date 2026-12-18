@@ -13,6 +13,7 @@ export const banswara: Place = {
   en: {
     name: 'Banswara',
     line: 'The green south — the Mahi and its islands',
+    where: 'Banswara is at the southern tip of Rajasthan, on the Mahi river, near the Gujarat and Madhya Pradesh borders.',
     intro: [
       'Banswara, in Rajasthan’s far south, looks nothing like the desert: it is a land of hills, forest and water, where the Mahi river spreads round so many small islands that it is called the city of a hundred islands.',
       'It is the heart of Vagad, with its own Bhil culture, and few travellers come this far — which is much of its charm.',
@@ -37,6 +38,7 @@ export const banswara: Place = {
   hi: {
     name: 'बांसवाड़ा',
     line: 'हरा दक्षिण — माही और उसके टापू',
+    where: 'बांसवाड़ा राजस्थान के दक्षिणी छोर पर, माही नदी के इलाक़े में, गुजरात और मध्य प्रदेश की सीमा के पास है।',
     intro: [
       'राजस्थान के सुदूर दक्षिण में बांसवाड़ा रेगिस्तान जैसा बिल्कुल नहीं: ये पहाड़ियों, जंगल और पानी की धरती है, जहाँ माही नदी इतने छोटे टापुओं के चारों ओर फैलती है कि इसे सौ टापुओं का शहर कहते हैं।',
       'ये वागड़ का दिल है, अपनी भील संस्कृति के साथ, और कम ही यात्री इतनी दूर आते हैं — यही इसकी ख़ूबी है।',

@@ -14,6 +14,7 @@ export const jodhpur: Place = {
   en: {
     name: 'Jodhpur',
     line: 'The blue city under Mehrangarh',
+    where: 'Jodhpur is in western Rajasthan (Marwar), at the edge of the Thar desert.',
     intro: [
       'Mehrangarh rises straight out of the rock above Jodhpur, and from its walls the old city below is a spread of blue-washed houses. It is one of the great forts of India, and its museum is one of the best kept in Rajasthan.',
       'Jodhpur is the gateway to the Thar: the road west goes to Jaisalmer, north to Osian’s temples and the dunes, and south to Mount Abu.',
@@ -40,6 +41,7 @@ export const jodhpur: Place = {
   hi: {
     name: 'जोधपुर',
     line: 'मेहरानगढ़ के नीचे नीला शहर',
+    where: 'जोधपुर पश्चिमी राजस्थान (मारवाड़) में, थार रेगिस्तान के किनारे है।',
     intro: [
       'मेहरानगढ़ जोधपुर के ऊपर सीधे चट्टान से उठता है, और उसकी दीवारों से नीचे का पुराना शहर नीले रंग के घरों का फैलाव दिखता है। ये भारत के बड़े क़िलों में से है, और इसका संग्रहालय राजस्थान के सबसे सँभाले हुए संग्रहालयों में है।',
       'जोधपुर थार का दरवाज़ा है: पश्चिम का रास्ता जैसलमेर जाता है, उत्तर का ओसियां के मंदिरों और टीलों तक, और दक्षिण का माउंट आबू।',

@@ -13,6 +13,7 @@ export const sambharLake: Place = {
   en: {
     name: 'Sambhar Lake',
     line: 'India’s largest inland salt lake, and its flamingos',
+    where: 'Sambhar Lake lies west of Jaipur and is counted as India’s largest inland salt lake.',
     intro: [
       'West of Jaipur the land opens into Sambhar, India’s largest inland salt lake — a flat, shining expanse of water and salt pans that stretches to the horizon. Salt has been made here for centuries.',
       'In winter thousands of flamingos and other migrant birds come to its shallows, and the sunsets over the water are some of the widest skies in Rajasthan.',
@@ -37,6 +38,7 @@ export const sambharLake: Place = {
   hi: {
     name: 'सांभर झील',
     line: 'भारत की सबसे बड़ी अंदरूनी खारे पानी की झील, और उसके फ़्लेमिंगो',
+    where: 'सांभर झील जयपुर के पश्चिम में है और भारत की सबसे बड़ी अंदरूनी खारे पानी की झील मानी जाती है।',
     intro: [
       'जयपुर के पश्चिम में ज़मीन सांभर में खुलती है — भारत की सबसे बड़ी अंदरूनी खारे पानी की झील, पानी और नमक के खेतों का चमकता फैलाव जो क्षितिज तक जाता है। यहाँ सदियों से नमक बनता आया है।',
       'सर्दियों में हज़ारों फ़्लेमिंगो और दूसरे प्रवासी पक्षी इसके उथले पानी में आते हैं, और पानी पर सूर्यास्त राजस्थान के सबसे खुले आसमानों में से है।',

@@ -13,6 +13,7 @@ export const mandawa: Place = {
   en: {
     name: 'Mandawa and Nawalgarh',
     line: 'Shekhawati’s painted havelis',
+    where: 'Mandawa and Nawalgarh are in the Shekhawati region of northern Rajasthan, in Jhunjhunu district.',
     intro: [
       'The merchant families of Shekhawati grew rich on trade and built themselves havelis covered in paintings — gods and epics, but also trains, motor cars and Europeans in hats. Mandawa and Nawalgarh are the best towns to see them.',
       'The region is sometimes called an open-air art gallery: walk any lane and the walls are painted. Many havelis are lived in; some are museums or hotels, and a small fee opens their doors.',
@@ -37,6 +38,7 @@ export const mandawa: Place = {
   hi: {
     name: 'मंडावा और नवलगढ़',
     line: 'शेखावाटी की चित्रों वाली हवेलियाँ',
+    where: 'मंडावा और नवलगढ़ उत्तरी राजस्थान के शेखावाटी इलाक़े में, झुंझुनूं ज़िले में हैं।',
     intro: [
       'शेखावाटी के व्यापारी परिवार व्यापार से अमीर हुए और उन्होंने चित्रों से ढकी हवेलियाँ बनवाईं — देवता और पुराण, पर साथ में रेलगाड़ियाँ, मोटर कारें और टोपी वाले अंग्रेज़ भी। इन्हें देखने के लिए मंडावा और नवलगढ़ सबसे अच्छे शहर हैं।',
       'इस इलाक़े को खुली आर्ट गैलरी भी कहते हैं: किसी भी गली में चलिए, दीवारें रंगी मिलेंगी। बहुत-सी हवेलियों में लोग रहते हैं; कुछ संग्रहालय या होटल हैं, और थोड़े शुल्क पर दरवाज़े खुलते हैं।',

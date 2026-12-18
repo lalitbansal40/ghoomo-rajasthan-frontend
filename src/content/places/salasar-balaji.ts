@@ -14,6 +14,7 @@ export const salasarBalaji: Place = {
   en: {
     name: 'Salasar Balaji',
     line: 'The Hanuman temple of Churu district',
+    where: 'Salasar Balaji is in Churu district, near Sujangarh.',
     intro: [
       'Salasar, in Churu district, is one of the most visited Hanuman temples in north India. Balaji here is worshipped in a form with a beard and moustache, and devotees tie coconuts and threads with their wishes.',
       'The town is built around the temple and its dharamshalas. It is busiest on Tuesdays and Saturdays and at the fairs of Chaitra and Ashwin Purnima.',
@@ -37,6 +38,7 @@ export const salasarBalaji: Place = {
   hi: {
     name: 'सालासर बालाजी',
     line: 'चूरू ज़िले का हनुमान मंदिर',
+    where: 'सालासर बालाजी चूरू ज़िले में, सुजानगढ़ के पास है।',
     intro: [
       'चूरू ज़िले का सालासर उत्तर भारत के सबसे ज़्यादा पूजे जाने वाले हनुमान मंदिरों में से है। यहाँ बालाजी दाढ़ी-मूँछ वाले रूप में पूजे जाते हैं, और भक्त अपनी मनोकामना के साथ नारियल और धागा बाँधते हैं।',
       'क़स्बा मंदिर और धर्मशालाओं के चारों ओर बसा है। मंगलवार, शनिवार और चैत्र व आश्विन पूर्णिमा के मेलों में सबसे ज़्यादा भीड़ होती है।',

@@ -13,6 +13,7 @@ export const bundi: Place = {
   en: {
     name: 'Bundi',
     line: 'Step-wells, murals and a palace on the hill',
+    where: 'Bundi is in south-east Rajasthan (Hadoti), north-west of Kota; it is the headquarters of Bundi district.',
     intro: [
       'Bundi is a small, unhurried town of blue houses under a palace that seems to grow out of the hillside, with Taragarh fort above it. Rudyard Kipling stayed here, and it is easy to see why it held him.',
       'Its treasures are the Chitrashala, a gallery of murals in fresh blues and greens, and its step-wells — Raniji ki Baori above all — dotted through the old town.',
@@ -38,6 +39,7 @@ export const bundi: Place = {
   hi: {
     name: 'बूंदी',
     line: 'बावड़ियाँ, भित्तिचित्र और पहाड़ी पर महल',
+    where: 'बूंदी दक्षिण-पूर्वी राजस्थान (हाड़ौती) में, कोटा के उत्तर-पश्चिम में है और बूंदी ज़िले का मुख्यालय है।',
     intro: [
       'बूंदी नीले घरों वाला छोटा, शांत शहर है, ऐसे महल के नीचे जो पहाड़ी से उगता-सा लगता है, और ऊपर तारागढ़ क़िला। रुडयार्ड किपलिंग यहाँ रुके थे, और समझ आता है क्यों।',
       'इसके ख़ज़ाने हैं चित्रशाला, ताज़ा नीले-हरे रंगों के भित्तिचित्रों की दीर्घा, और पुराने शहर में फैली बावड़ियाँ — सबसे बढ़कर रानीजी की बावड़ी।',

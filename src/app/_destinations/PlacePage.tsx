@@ -6,13 +6,15 @@ import { exists } from '@/i18n/pages';
 import { PLACES, fareCity, type Place } from '@/content/places';
 import { hmcPlaceLink } from '@/content/hmc-links';
 import { region } from '@/content/regions';
-import { cityName } from '@/content/cities';
+import { cityName, routeEndName } from '@/content/cities';
 import { LINKABLE_ROUTES } from '@/content/routes/list';
 import { pkgIn } from '@/content/packages';
 import { photo } from '@/content/photos';
 import { safe } from '@/lib/api';
 import { cheapest, localView } from '@/lib/fares';
 import { routeFares, roundtripRates } from '@/lib/route-fares';
+import { distanceCopy } from '@/lib/distance-copy';
+import { nearestPlaces } from '@/lib/place-meta';
 import { bookPlaceLink } from '@/lib/book';
 import { BookingWidget } from '@/components/booking/BookingWidget';
 import { brand } from '@/lib/site';
@@ -43,24 +45,8 @@ import { PageScene } from '@/components/scene/PageScene';
 /** The places whose desert safari is sold on /desert-safari (anchors there by the same slug). */
 export const SAFARI_PLACES = new Set(['jaisalmer', 'bikaner', 'pushkar', 'osian']);
 
-/**
- * A place page's title: as much of "— what to see, when to go" as fits in 60 characters with
- * the " · Ghoomo Rajasthan" the layout adds.
- */
-export function placeTitle(place: Place, locale: Locale): string {
-  const name = place[locale].name;
-  const tails = locale === 'hi' ? [' — क्या देखें, कब जाएँ', ' — क्या देखें', ''] : [' — what to see, when to go', ' — what to see', ''];
-  const suffix = locale === 'hi' ? ' · घूमो राजस्थान' : ' · Ghoomo Rajasthan';
-  return name + (tails.find((tail) => [...(name + tail + suffix)].length <= 60) ?? '');
-}
-
-/** What a place page says about itself in a search result — its line and its first sights. */
-export function placeDescription(place: Place, locale: Locale): string {
-  const t = place[locale];
-  const sights = t.see.slice(0, 3).map((s) => s.name).join(', ');
-  const tail = locale === 'hi' ? ` — ${sights}। कब जाएँ, कितने दिन, और वहाँ गाड़ी।` : ` — ${sights}. When to go, how long, and a car there.`;
-  return (t.line + tail).slice(0, 155);
-}
+// The search title and description: lib/place-meta.ts (SEO plan 18 Dec 2026, P1-1).
+export { placeDescription, placeTitle } from '@/lib/place-meta';
 
 /** One place, in either language: what to see, when, how long, the roads there and a car in town. */
 export async function PlacePage({ place, locale }: { place: Place; locale: Locale }) {
@@ -98,12 +84,29 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
   const tours = packagesFor(place.key).map((x) => pkgIn(x, locale));
   // The city a car is booked from here — the place's own, or the nearest one with fares.
   const bookCity = fareCity(place);
-  const nearby = PLACES.filter((x) => x.slug !== place.slug && x.region === place.region).slice(0, 3);
-  const others = nearby.length ? nearby : PLACES.filter((x) => x.slug !== place.slug && x.featured).slice(0, 3);
+  // The six nearest on the map, whatever their region (SEO plan P1-5: "X के आस-पास घूमने की जगहें").
+  const others = nearestPlaces(place, PLACES, 6);
   const safari = SAFARI_PLACES.has(place.slug) && exists('/desert-safari', locale);
   // The town's page (or the guide to it) on hellomycabs.com, only where one is open for indexing.
   const hmc = hmcPlaceLink(place.slug);
   const hmcText = hmc ? (hmc.kind === 'city' ? pt.hmcCity : pt.hmcGuide) : null;
+
+  // The questions: where it is (only where the place has the line), how far by road from the
+  // first road here (the backend's km only — no km, no question), then the place's own five.
+  // The same list feeds the FAQPage JSON-LD, so what is shown and what is marked up match.
+  const far = roadFares.find(({ f }) => f.oneway?.km);
+  const faq = [
+    ...(txt.where ? [{ q: pt.whereQ(txt.name), a: txt.where }] : []),
+    ...(far && far.f.oneway?.km && place.nearest?.how !== 'roundTrip'
+      ? [
+          {
+            q: pt.farQ(cityName(far.r.pickup, locale), routeEndName(far.r.drop, locale)),
+            a: pt.farA(distanceCopy(far.f.oneway.km, locale, far.f.oneway.distanceMeasured), cityName(far.r.pickup, locale), routeEndName(far.r.drop, locale)),
+          },
+        ]
+      : []),
+    ...txt.faq,
+  ];
 
   return (
     <>
@@ -139,6 +142,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
             <h1 className="text-h1 mt-3 text-link">{txt.name}</h1>
             <p className="text-body-lg mt-2 text-accent">{txt.line}</p>
             <div className="mt-5 space-y-4">
+              {txt.where ? <p data-where="">{txt.where}</p> : null}
               {txt.intro.map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
               ))}
@@ -278,7 +282,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
 
         {/* ── Nearby ───────────────────────────────────────────────────── */}
         <section className="mt-12">
-          <h2 className="text-h2 text-link">{pt.nearby}</h2>
+          <h2 className="text-h2 text-link">{pt.nearby(txt.name)}</h2>
           <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
             {others.map((x) => (
               <DestinationCard
@@ -297,7 +301,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
         <section className="mx-auto mt-12 max-w-3xl">
           <SectionHeader title={pt.questions(txt.name)} />
           <div className="mt-6">
-            <FAQ items={txt.faq} />
+            <FAQ items={faq} />
           </div>
         </section>
       </main>
@@ -311,7 +315,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
           {t.cta.call}
         </Button>
       </StickyCta>
-      <JsonLd path={`/destinations/${place.slug}`} locale={locale} data={[touristDestinationJsonLd(place, locale, p?.big), breadcrumbJsonLd(crumbs), faqJsonLd(txt.faq)]} />
+      <JsonLd path={`/destinations/${place.slug}`} locale={locale} data={[touristDestinationJsonLd(place, locale, p?.big), breadcrumbJsonLd(crumbs), faqJsonLd(faq)]} />
     </>
   );
 }

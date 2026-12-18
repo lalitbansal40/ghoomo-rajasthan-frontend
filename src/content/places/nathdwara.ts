@@ -13,6 +13,7 @@ export const nathdwara: Place = {
   en: {
     name: 'Nathdwara',
     line: 'The haveli of Shrinathji',
+    where: 'Nathdwara is in southern Rajasthan, in Rajsamand district, north of Udaipur on the Banas river.',
     intro: [
       'Nathdwara is the town of Shrinathji, the child Krishna, whose temple — called a haveli, a home — is the heart of the Pushtimarg tradition. Darshan here happens in short openings through the day, each with its own name and its own crowd.',
       'The town is also famous for its pichhwai paintings — cloth paintings made to hang behind the deity — and for the giant statue of Shiva, the Statue of Belief, on the hill outside town.',
@@ -36,6 +37,7 @@ export const nathdwara: Place = {
   hi: {
     name: 'नाथद्वारा',
     line: 'श्रीनाथजी की हवेली',
+    where: 'नाथद्वारा दक्षिणी राजस्थान में, राजसमंद ज़िले में, उदयपुर के उत्तर में बनास नदी के किनारे है।',
     intro: [
       'नाथद्वारा श्रीनाथजी, बाल कृष्ण, का शहर है, जिनका मंदिर — जिसे हवेली, यानी घर, कहते हैं — पुष्टिमार्ग परंपरा का केंद्र है। यहाँ दर्शन दिन में छोटी-छोटी झाँकियों में होते हैं, हर एक का अपना नाम और अपनी भीड़।',
       'शहर अपनी पिछवाई चित्रकला के लिए भी मशहूर है — भगवान के पीछे टाँगने के लिए कपड़े पर बने चित्र — और शहर के बाहर पहाड़ी पर शिव की विशाल मूर्ति, विश्वास स्वरूपम्, के लिए।',

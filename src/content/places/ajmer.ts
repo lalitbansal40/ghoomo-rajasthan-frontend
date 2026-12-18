@@ -14,6 +14,7 @@ export const ajmer: Place = {
   en: {
     name: 'Ajmer',
     line: 'The Dargah and the lake of Ana Sagar',
+    where: 'Ajmer is in central Rajasthan, in the Aravalli hills, south-west of Jaipur.',
     intro: [
       'Ajmer is known across India for the Dargah of Khwaja Moinuddin Chishti — Ajmer Sharif — where people of every faith come to pray, tie a thread and offer a chadar. The lanes leading to it are crowded, devout and full of life.',
       'Beyond the Dargah the city has a lake, Ana Sagar, with marble pavilions on its bank, an old mosque from the twelfth century, and a Jain temple with a hall of gilded figures. Pushkar is just over the hill.',
@@ -40,6 +41,7 @@ export const ajmer: Place = {
   hi: {
     name: 'अजमेर',
     line: 'दरगाह शरीफ़ और आना सागर झील',
+    where: 'अजमेर राजस्थान के बीच में, अरावली की पहाड़ियों में, जयपुर के दक्षिण-पश्चिम में है।',
     intro: [
       'अजमेर पूरे भारत में ख़्वाजा मोइनुद्दीन चिश्ती की दरगाह — अजमेर शरीफ़ — के लिए जाना जाता है, जहाँ हर धर्म के लोग दुआ माँगने, धागा बाँधने और चादर चढ़ाने आते हैं। वहाँ तक जाती गलियाँ भीड़ भरी, श्रद्धा से भरी और ज़िंदा हैं।',
       'दरगाह के आगे शहर में आना सागर झील है, किनारे पर संगमरमर की बारादरियाँ, बारहवीं सदी की एक पुरानी मस्जिद, और एक जैन मंदिर जिसके हॉल में सोने जैसी मूर्तियाँ हैं। पुष्कर पहाड़ी के ठीक उस पार है।',

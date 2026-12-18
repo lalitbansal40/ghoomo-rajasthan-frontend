@@ -13,6 +13,7 @@ export const jhalawar: Place = {
   en: {
     name: 'Jhalawar',
     line: 'Gagron, the fort in the rivers',
+    where: 'Jhalawar is in south-east Rajasthan (Hadoti), south of Kota, near the Madhya Pradesh border.',
     intro: [
       'In the far south-east of Rajasthan, Jhalawar is green country, and its great sight is Gagron — a fort with water on three sides, where two rivers meet. It is one of the hill forts of Rajasthan on UNESCO’s World Heritage list.',
       'Nearby Jhalrapatan, the "city of bells", has the old Sun Temple, and the town itself has a palace and a museum.',
@@ -36,6 +37,7 @@ export const jhalawar: Place = {
   hi: {
     name: 'झालावाड़',
     line: 'गागरोन, नदियों के बीच क़िला',
+    where: 'झालावाड़ दक्षिण-पूर्वी राजस्थान (हाड़ौती) में, कोटा के दक्षिण में, मध्य प्रदेश की सीमा के पास है।',
     intro: [
       'राजस्थान के सुदूर दक्षिण-पूर्व में झालावाड़ हरा-भरा इलाक़ा है, और इसका बड़ा आकर्षण गागरोन है — तीन तरफ़ पानी से घिरा क़िला, जहाँ दो नदियाँ मिलती हैं। ये यूनेस्को विश्व धरोहर में शामिल राजस्थान के पहाड़ी क़िलों में से है।',
       'पास में झालरापाटन, "घंटियों का शहर", में पुराना सूर्य मंदिर है, और शहर में महल और संग्रहालय है।',

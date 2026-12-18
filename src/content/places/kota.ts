@@ -13,6 +13,7 @@ export const kota: Place = {
   en: {
     name: 'Kota',
     line: 'The Chambal’s city, and its palace',
+    where: 'Kota is in south-east Rajasthan (Hadoti), on the Chambal river.',
     intro: [
       'Kota stands on the Chambal, the one river in Rajasthan that never runs dry. Its palace, the Garh, holds the Rao Madho Singh Museum and some of the finest paintings of the Kota school, with its scenes of royal hunts.',
       'Kota is the gateway to Hadoti — Bundi is close, Jhalawar and its water fort to the south — and Kota doria, the light chequered cloth, is woven in the villages round it.',
@@ -37,6 +38,7 @@ export const kota: Place = {
   hi: {
     name: 'कोटा',
     line: 'चंबल का शहर, और उसका महल',
+    where: 'कोटा दक्षिण-पूर्वी राजस्थान (हाड़ौती) में चंबल नदी के किनारे है।',
     intro: [
       'कोटा चंबल पर बसा है, राजस्थान की वो नदी जो कभी नहीं सूखती। इसके महल, गढ़, में राव माधो सिंह संग्रहालय है और कोटा शैली के कुछ सबसे सुंदर चित्र, शाही शिकार के दृश्यों के साथ।',
       'कोटा हाड़ौती का दरवाज़ा है — बूंदी पास है, दक्षिण में झालावाड़ और उसका जल-दुर्ग — और कोटा डोरिया, हल्का चौख़ाने वाला कपड़ा, आस-पास के गाँवों में बुना जाता है।',

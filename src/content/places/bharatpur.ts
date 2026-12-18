@@ -13,6 +13,7 @@ export const bharatpur: Place = {
   en: {
     name: 'Bharatpur',
     line: 'Keoladeo, the bird sanctuary',
+    where: 'Bharatpur is in eastern Rajasthan near the Uttar Pradesh border, between Jaipur and Agra.',
     intro: [
       'Keoladeo National Park, at Bharatpur, is one of the great bird sanctuaries of the world and a UNESCO World Heritage Site — marshes and woodland where hundreds of species nest or spend the winter.',
       'Inside the park there are no cars: you go on foot, by bicycle or in a cycle-rickshaw whose puller is often a fine bird guide. The town also has Lohagarh, the "iron fort".',
@@ -36,6 +37,7 @@ export const bharatpur: Place = {
   hi: {
     name: 'भरतपुर',
     line: 'केवलादेव, पक्षी विहार',
+    where: 'भरतपुर पूर्वी राजस्थान में, उत्तर प्रदेश की सीमा के पास, जयपुर और आगरा के बीच है।',
     intro: [
       'भरतपुर का केवलादेव नेशनल पार्क दुनिया के बड़े पक्षी विहारों में से है और यूनेस्को विश्व धरोहर — दलदल और जंगल, जहाँ सैकड़ों प्रजातियाँ घोंसले बनाती हैं या सर्दियाँ बिताती हैं।',
       'पार्क के अंदर गाड़ियाँ नहीं जातीं: पैदल, साइकिल से, या साइकिल-रिक्शा से घूमते हैं, जिसका चालक अक्सर अच्छा पक्षी-गाइड होता है। शहर में लोहागढ़, "लोहे का क़िला", भी है।',

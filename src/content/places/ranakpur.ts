@@ -13,6 +13,7 @@ export const ranakpur: Place = {
   en: {
     name: 'Ranakpur',
     line: 'The marble Jain temple of a thousand pillars',
+    where: 'Ranakpur is in Pali district, in an Aravalli valley between Udaipur and Jodhpur.',
     intro: [
       'In a quiet valley of the Aravallis stands the Chaumukha temple of Ranakpur, dedicated to Adinath, the first Jain tirthankara. It is built of white marble on more than a thousand carved pillars, and it is said no two are alike.',
       'It is a living temple, and visitors are asked to respect its rules: modest dress, no leather, and the times set aside for visitors who are not there to worship.',
@@ -36,6 +37,7 @@ export const ranakpur: Place = {
   hi: {
     name: 'रणकपुर',
     line: 'हज़ार खंभों वाला संगमरमर का जैन मंदिर',
+    where: 'रणकपुर पाली ज़िले में, अरावली की एक घाटी में, उदयपुर और जोधपुर के बीच है।',
     intro: [
       'अरावली की एक शांत घाटी में रणकपुर का चौमुखा मंदिर है, पहले जैन तीर्थंकर आदिनाथ को समर्पित। ये सफ़ेद संगमरमर से हज़ार से ज़्यादा नक्काशीदार खंभों पर बना है, और कहते हैं कोई दो खंभे एक जैसे नहीं।',
       'ये पूजा वाला मंदिर है, और यहाँ आने वालों से नियम मानने को कहा जाता है: शालीन कपड़े, चमड़ा नहीं, और जो पूजा के लिए नहीं आए उनके लिए तय समय।',

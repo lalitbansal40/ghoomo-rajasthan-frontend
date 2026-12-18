@@ -13,6 +13,7 @@ export const khatuShyamJi: Place = {
   en: {
     name: 'Khatu Shyam ji',
     line: 'The temple of Shyam Baba, in Sikar district',
+    where: 'Khatu Shyam ji is in Sikar district, near Reengus.',
     intro: [
       'Khatu, a small town in Sikar district, is home to the temple of Shri Khatu Shyam ji — worshipped as Barbarika, and as "Haare ka Sahara", the support of those who have lost. Devotees come from across India, many on foot.',
       'The town fills on every Ekadashi, and most of all for the Phalgun fair, when lakhs of devotees arrive. On ordinary days the darshan is calmer.',
@@ -36,6 +37,7 @@ export const khatuShyamJi: Place = {
   hi: {
     name: 'खाटू श्याम जी',
     line: 'सीकर ज़िले में श्याम बाबा का मंदिर',
+    where: 'खाटू श्याम जी सीकर ज़िले में, रींगस के पास है।',
     intro: [
       'सीकर ज़िले के छोटे-से क़स्बे खाटू में श्री खाटू श्याम जी का मंदिर है — बर्बरीक के रूप में पूजे जाते हैं, "हारे का सहारा"। पूरे भारत से श्रद्धालु आते हैं, बहुत-से पैदल।',
       'हर एकादशी पर क़स्बा भर जाता है, और सबसे ज़्यादा फाल्गुन मेले में, जब लाखों भक्त आते हैं। आम दिनों में दर्शन आराम से होते हैं।',

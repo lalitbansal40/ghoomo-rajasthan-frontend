@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ place: st
   const p = placeBySlug((await params).place);
   if (!p) return {};
   return {
-    title: placeTitle(p, 'en'),
+    // The whole title: it carries the place's own words, not the layout's " · brand" (lib/place-meta.ts).
+    title: { absolute: placeTitle(p, 'en') },
     description: placeDescription(p, 'en'),
     ...pageMetadata(`/destinations/${p.slug}`, 'en'),
   };

@@ -14,6 +14,7 @@ export const jaipur: Place = {
   en: {
     name: 'Jaipur',
     line: 'The Pink City — a fort on every hill',
+    where: 'Jaipur is the capital of Rajasthan, in the east of the state, among the Aravalli hills.',
     intro: [
       'Most journeys through Rajasthan begin in Jaipur, and it rewards more than the one day it usually gets. The old city inside its walls is laid out in a grid, its bazaars named for what they sell, its fronts washed the terracotta pink that gave the city its name.',
       'Around it the Aravalli hills carry a chain of forts — Amer, Jaigarh, Nahargarh — and the best way to see them is the way they were meant to be seen: early, before the heat, with a car waiting at the gate.',
@@ -42,6 +43,7 @@ export const jaipur: Place = {
   hi: {
     name: 'जयपुर',
     line: 'गुलाबी शहर — हर पहाड़ी पर एक क़िला',
+    where: 'जयपुर राजस्थान की राजधानी है; यह राज्य के पूर्वी हिस्से में, अरावली की पहाड़ियों के बीच बसा है।',
     intro: [
       'राजस्थान का सफ़र ज़्यादातर जयपुर से शुरू होता है, और ये शहर एक दिन से ज़्यादा का हक़दार है। परकोटे के अंदर का पुराना शहर सीधी गलियों में बसा है, बाज़ार अपने सामान के नाम से जाने जाते हैं, और दीवारों का गुलाबी रंग ही शहर की पहचान है।',
       'चारों ओर अरावली की पहाड़ियों पर क़िलों की कतार है — आमेर, जयगढ़, नाहरगढ़। इन्हें देखने का सही तरीका वही है जो पहले था: सुबह जल्दी, धूप से पहले, और गेट पर गाड़ी इंतज़ार करती हुई।',

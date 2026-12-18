@@ -13,6 +13,7 @@ export const kumbhalgarh: Place = {
   en: {
     name: 'Kumbhalgarh',
     line: 'The fort with the great wall',
+    where: 'Kumbhalgarh is in Rajsamand district, in the Aravalli hills north of Udaipur.',
     intro: [
       'High in the Aravallis north of Udaipur, Kumbhalgarh is a fort of Maharana Kumbha, wrapped in a wall that runs for kilometres over the hills — one of the longest walls in the world. It is one of the hill forts of Rajasthan on UNESCO’s list.',
       'It is also the birthplace of Maharana Pratap. Inside the walls are hundreds of temples; at the top, the Badal Mahal looks out over the hills to the Thar.',
@@ -38,6 +39,7 @@ export const kumbhalgarh: Place = {
   hi: {
     name: 'कुंभलगढ़',
     line: 'महान दीवार वाला क़िला',
+    where: 'कुंभलगढ़ राजसमंद ज़िले में, अरावली की पहाड़ियों में, उदयपुर के उत्तर में है।',
     intro: [
       'उदयपुर के उत्तर में अरावली में ऊपर, कुंभलगढ़ महाराणा कुंभा का क़िला है, जिसे एक दीवार घेरती है जो पहाड़ियों पर किलोमीटरों तक जाती है — दुनिया की सबसे लंबी दीवारों में से एक। ये यूनेस्को सूची में राजस्थान के पहाड़ी क़िलों में से है।',
       'ये महाराणा प्रताप का जन्मस्थान भी है। दीवारों के अंदर सैकड़ों मंदिर हैं; सबसे ऊपर बादल महल से पहाड़ियों के पार थार तक दिखता है।',

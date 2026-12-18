@@ -14,6 +14,7 @@ export const mountAbu: Place = {
   en: {
     name: 'Mount Abu',
     line: "Rajasthan's only hill station",
+    where: 'Mount Abu is Rajasthan’s only hill station, on the Aravalli hills in Sirohi district, near the Gujarat border.',
     intro: [
       'Mount Abu sits on a plateau at the south end of the Aravallis, cooler and greener than anywhere else in Rajasthan. The road up from Abu Road is a long climb of bends through forest.',
       'Its great treasure is the Dilwara temples — Jain temples whose marble is carved so finely it looks like lace. Around the town are Nakki Lake, the sunset points and Guru Shikhar, the highest point of the Aravallis.',
@@ -40,6 +41,7 @@ export const mountAbu: Place = {
   hi: {
     name: 'माउंट आबू',
     line: 'राजस्थान का इकलौता हिल स्टेशन',
+    where: 'माउंट आबू दक्षिणी राजस्थान के सिरोही ज़िले में, अरावली की पहाड़ियों पर, गुजरात सीमा के पास राजस्थान का इकलौता हिल स्टेशन है।',
     intro: [
       'माउंट आबू अरावली के दक्षिणी छोर पर एक पठार पर बसा है — राजस्थान में सबसे ठंडा और हरा। आबू रोड से ऊपर का रास्ता जंगल के बीच घुमावदार मोड़ों वाली लंबी चढ़ाई है।',
       'इसका सबसे बड़ा ख़ज़ाना दिलवाड़ा मंदिर हैं — जैन मंदिर, जिनके संगमरमर पर इतनी बारीक नक्काशी है कि जाली जैसी लगती है। शहर के आस-पास नक्की झील, सनसेट पॉइंट और गुरु शिखर है, अरावली की सबसे ऊँची चोटी।',

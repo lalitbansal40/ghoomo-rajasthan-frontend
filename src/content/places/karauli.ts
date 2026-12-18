@@ -13,6 +13,7 @@ export const karauli: Place = {
   en: {
     name: 'Karauli',
     line: 'Kaila Devi and an old red-stone palace',
+    where: 'Karauli is in eastern Rajasthan, the headquarters of Karauli district, next to Sawai Madhopur and Dholpur.',
     intro: [
       'Karauli is a quiet town of red sandstone in eastern Rajasthan, known across the region for the Kaila Devi temple in the hills nearby — the family goddess of Karauli’s rulers, and the heart of one of Rajasthan’s largest fairs.',
       'In the town itself, the City Palace and the Madan Mohan ji temple show the Braj side of Rajasthan, where Krishna is worshipped as much as anywhere.',
@@ -36,6 +37,7 @@ export const karauli: Place = {
   hi: {
     name: 'करौली',
     line: 'कैला देवी और लाल पत्थर का पुराना महल',
+    where: 'करौली पूर्वी राजस्थान में है और करौली ज़िले का मुख्यालय है; सवाई माधोपुर और धौलपुर इसके पड़ोसी हैं।',
     intro: [
       'करौली पूर्वी राजस्थान का लाल बलुआ पत्थर का शांत शहर है, पास की पहाड़ियों में कैला देवी मंदिर के लिए पूरे इलाक़े में जाना जाता है — करौली के राजाओं की कुलदेवी, और राजस्थान के सबसे बड़े मेलों में से एक का केंद्र।',
       'शहर में सिटी पैलेस और मदन मोहन जी का मंदिर राजस्थान का ब्रज रूप दिखाते हैं, जहाँ कृष्ण की पूजा किसी भी जगह जितनी होती है।',

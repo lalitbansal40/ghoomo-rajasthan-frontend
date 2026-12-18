@@ -14,6 +14,7 @@ export const ranthambore: Place = {
   en: {
     name: 'Ranthambore',
     line: 'Tigers, and a fort inside the forest',
+    where: 'Ranthambore is in Sawai Madhopur district in eastern Rajasthan; the park gates are near Sawai Madhopur town.',
     intro: [
       'Ranthambore is one of the best places in India to see a tiger in the wild. The national park spreads over dry forest, lakes and ruins, and the tigers here are often seen by day, by the water.',
       'In the middle of the forest stands Ranthambore Fort, a UNESCO World Heritage Site, with the Trinetra Ganesh temple inside its walls. The town you stay in is Sawai Madhopur.',
@@ -38,6 +39,7 @@ export const ranthambore: Place = {
   hi: {
     name: 'रणथंभौर',
     line: 'बाघ, और जंगल के बीच क़िला',
+    where: 'रणथंभौर पूर्वी राजस्थान के सवाई माधोपुर ज़िले में है; पार्क का गेट सवाई माधोपुर शहर के पास है।',
     intro: [
       'रणथंभौर भारत में जंगल में बाघ देखने की सबसे अच्छी जगहों में से है। नेशनल पार्क सूखे जंगल, झीलों और खंडहरों में फैला है, और यहाँ के बाघ अक्सर दिन में, पानी के पास दिख जाते हैं।',
       'जंगल के बीच रणथंभौर क़िला है — यूनेस्को विश्व धरोहर — और उसकी दीवारों के अंदर त्रिनेत्र गणेश मंदिर। रुकने का शहर सवाई माधोपुर है।',

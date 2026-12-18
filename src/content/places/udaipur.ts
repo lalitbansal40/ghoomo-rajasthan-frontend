@@ -14,6 +14,7 @@ export const udaipur: Place = {
   en: {
     name: 'Udaipur',
     line: 'Lakes, palaces and the old city on the water',
+    where: 'Udaipur is the city of lakes in southern Rajasthan (Mewar), ringed by the Aravalli hills.',
     intro: [
       'Udaipur was built around water. The City Palace runs for a long way along the shore of Lake Pichola, white palaces float on its islands, and the old city climbs the slopes behind, its lanes ending in ghats.',
       'It is a slower city than Jaipur — the days here are for a boat at sunset, a rooftop, a walk round Fateh Sagar — and it is the best base in Mewar for Chittorgarh, Kumbhalgarh and Ranakpur.',
@@ -41,6 +42,7 @@ export const udaipur: Place = {
   hi: {
     name: 'उदयपुर',
     line: 'झीलें, महल और पानी के किनारे पुराना शहर',
+    where: 'उदयपुर दक्षिणी राजस्थान (मेवाड़) में, अरावली की पहाड़ियों से घिरा झीलों का शहर है।',
     intro: [
       'उदयपुर पानी के चारों ओर बसा है। सिटी पैलेस लेक पिछोला के किनारे दूर तक फैला है, टापुओं पर सफ़ेद महल तैरते-से लगते हैं, और पुराना शहर पीछे की ढलानों पर चढ़ता है, जिसकी गलियाँ घाटों पर ख़त्म होती हैं।',
       'ये जयपुर से धीमा शहर है — यहाँ के दिन शाम की नाव, किसी छत पर बैठने और फ़तेह सागर के किनारे टहलने के लिए हैं — और मेवाड़ में चित्तौड़गढ़, कुंभलगढ़ और रणकपुर के लिए सबसे अच्छा ठिकाना है।',

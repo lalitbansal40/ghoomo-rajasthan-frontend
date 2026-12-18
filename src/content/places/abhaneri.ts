@@ -13,6 +13,7 @@ export const abhaneri: Place = {
   en: {
     name: 'Abhaneri',
     line: 'Chand Baori, the step-well of a thousand steps',
+    where: 'Abhaneri is a village in Dausa district in eastern Rajasthan, east of Jaipur, a short way off the Jaipur–Agra highway.',
     intro: [
       'In a small village east of Jaipur lies one of the most striking structures in India: Chand Baori, a step-well more than a thousand years old, its walls a deep geometry of steps falling to the water on three sides.',
       'Beside it stands the Harshat Mata temple, its carvings broken but still beautiful. Abhaneri is a short stop — an hour or two — and fits neatly on the road between Jaipur and Agra.',
@@ -36,6 +37,7 @@ export const abhaneri: Place = {
   hi: {
     name: 'आभानेरी',
     line: 'चाँद बावड़ी, हज़ारों सीढ़ियों वाली बावड़ी',
+    where: 'आभानेरी पूर्वी राजस्थान के दौसा ज़िले में, जयपुर के पूर्व में, जयपुर–आगरा हाईवे से थोड़ा हटकर एक गाँव है।',
     intro: [
       'जयपुर के पूर्व में एक छोटे गाँव में भारत की सबसे अनोखी इमारतों में से एक है: चाँद बावड़ी, हज़ार साल से ज़्यादा पुरानी बावड़ी, जिसकी तीन दीवारों पर सीढ़ियाँ गहरे जाल की तरह पानी तक उतरती हैं।',
       'बगल में हर्षत माता का मंदिर है, जिसकी नक्काशी टूटी है पर आज भी सुंदर है। आभानेरी एक-दो घंटे का पड़ाव है, और जयपुर–आगरा के रास्ते में आसानी से जुड़ता है।',

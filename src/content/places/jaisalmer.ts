@@ -14,6 +14,7 @@ export const jaisalmer: Place = {
   en: {
     name: 'Jaisalmer',
     line: 'The golden fort and the dunes of the Thar',
+    where: 'Jaisalmer is at the western edge of Rajasthan, deep in the Thar desert towards the Pakistan border; it is the headquarters of Jaisalmer district.',
     intro: [
       'Jaisalmer is built of yellow sandstone, and in the late afternoon the whole fort turns gold. It is a living fort: people still live and keep shops inside its walls, in lanes that wind up between the temples and the havelis.',
       'Out of town the Thar begins. The dunes at Sam and Khuri are where the camel rides, jeep safaris and desert camps are, and a night under the desert sky is what most people come this far for.',
@@ -42,6 +43,7 @@ export const jaisalmer: Place = {
   hi: {
     name: 'जैसलमेर',
     line: 'सोनार क़िला और थार के रेत के टीले',
+    where: 'जैसलमेर राजस्थान के पश्चिमी छोर पर, थार रेगिस्तान के बीच, पाकिस्तान सीमा की ओर है; यह जैसलमेर ज़िले का मुख्यालय है।',
     intro: [
       'जैसलमेर पीले बलुआ पत्थर से बना है, और ढलती दोपहर में पूरा क़िला सुनहरा हो जाता है। ये ज़िंदा क़िला है: लोग आज भी इसकी दीवारों के अंदर रहते हैं और दुकानें चलाते हैं, मंदिरों और हवेलियों के बीच घूमती गलियों में।',
       'शहर से बाहर थार शुरू होता है। सम और खुड़ी के धोरों पर ऊँट की सवारी, जीप सफ़ारी और कैंप हैं, और रेगिस्तान के आसमान के नीचे एक रात — ज़्यादातर लोग इतनी दूर इसी के लिए आते हैं।',

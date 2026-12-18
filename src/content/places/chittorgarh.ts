@@ -14,6 +14,7 @@ export const chittorgarh: Place = {
   en: {
     name: 'Chittorgarh',
     line: 'The fort of Mewar’s stories of courage',
+    where: 'Chittorgarh is in Mewar, north-east of Udaipur; it is the headquarters of Chittorgarh district.',
     intro: [
       'Chittorgarh Fort covers a whole hilltop — one of the largest forts in India, and a UNESCO World Heritage Site among the hill forts of Rajasthan. It was Mewar’s capital before Udaipur, and the stories of Rani Padmini, Meera Bai and Maharana Kumbha are told inside its walls.',
       'The fort is big enough to drive through: a road loops past its towers, palaces, temples and water tanks, and the car stops at each.',
@@ -40,6 +41,7 @@ export const chittorgarh: Place = {
   hi: {
     name: 'चित्तौड़गढ़',
     line: 'मेवाड़ की वीरता की कहानियों का क़िला',
+    where: 'चित्तौड़गढ़ मेवाड़ में, उदयपुर के उत्तर-पूर्व में है और चित्तौड़गढ़ ज़िले का मुख्यालय है।',
     intro: [
       'चित्तौड़गढ़ क़िला एक पूरी पहाड़ी पर फैला है — भारत के सबसे बड़े क़िलों में से, और राजस्थान के पहाड़ी क़िलों के साथ यूनेस्को विश्व धरोहर। उदयपुर से पहले ये मेवाड़ की राजधानी था, और रानी पद्मिनी, मीराबाई और महाराणा कुंभा की कहानियाँ इसकी दीवारों में बसती हैं।',
       'क़िला इतना बड़ा है कि अंदर गाड़ी से घूमते हैं: एक सड़क उसके स्तंभों, महलों, मंदिरों और कुंडों के पास से घूमती है, और गाड़ी हर जगह रुकती है।',

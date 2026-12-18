@@ -39,6 +39,13 @@ export interface PlaceText {
   name: string;
   /** One line, under the name on a card. */
   line: string;
+  /**
+   * Where it is — the region or district and the nearest big town, nothing more (no km: those
+   * come from the backend). Shown first under the name and as the first question, and the
+   * title says "कहाँ है" only when it is here. Left out where the district is not certain
+   * (the 2023–24 district changes), e.g. Neemrana and Bhangarh. Both languages or neither.
+   */
+  where?: string;
   /** One or two short paragraphs. */
   intro: string[];
   /** The places worth the time — only ones really there. */

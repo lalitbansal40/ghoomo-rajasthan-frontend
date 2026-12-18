@@ -14,6 +14,7 @@ export const bikaner: Place = {
   en: {
     name: 'Bikaner',
     line: 'Junagarh, havelis and the edge of the Thar',
+    where: 'Bikaner is in north-west Rajasthan, in the Thar desert; it is the headquarters of Bikaner district.',
     intro: [
       'Bikaner is a desert city of red sandstone, less visited than Jaisalmer and the better for it. Junagarh Fort, built on the plain rather than a hill, hides some of the most richly painted rooms in Rajasthan.',
       'Out of town is Deshnoke and the Karni Mata temple, famous for the rats revered there, and the camel research centre where the desert’s camels are bred. Bikaner’s bhujia and sweets travel all over India.',
@@ -40,6 +41,7 @@ export const bikaner: Place = {
   hi: {
     name: 'बीकानेर',
     line: 'जूनागढ़, हवेलियाँ और थार का किनारा',
+    where: 'बीकानेर राजस्थान के उत्तर-पश्चिम में, थार रेगिस्तान में बसा शहर है और बीकानेर ज़िले का मुख्यालय है।',
     intro: [
       'बीकानेर लाल बलुआ पत्थर का रेगिस्तानी शहर है, जैसलमेर से कम भीड़ वाला — और इसीलिए अच्छा। जूनागढ़ क़िला पहाड़ी पर नहीं, मैदान पर बना है, और इसके अंदर राजस्थान के सबसे सुंदर चित्रों वाले कमरों में से कुछ हैं।',
       'शहर के बाहर देशनोक में करणी माता मंदिर है, जहाँ चूहों को पूजा जाता है, और ऊँट अनुसंधान केंद्र, जहाँ रेगिस्तान के ऊँट पाले जाते हैं। बीकानेर की भुजिया और मिठाई पूरे भारत में जाती है।',

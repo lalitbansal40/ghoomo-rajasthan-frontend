@@ -129,7 +129,11 @@ export const hi: Dictionary = {
     toursHere: 'यहाँ जाने वाले टूर',
     safariHere: 'यहाँ डेज़र्ट सफ़ारी',
     safariLine: 'ऊँट की सवारी, जीप सफ़ारी और कैंप में एक रात।',
-    nearby: 'आस-पास',
+    nearby: (name: string) => `${name} के आस-पास घूमने की जगहें`,
+    whereQ: (name: string) => (/ और /.test(name) ? `${name} कहाँ हैं?` : `${name} कहाँ है?`),
+    farQ: (from: string, to: string) => `${from} से ${to} कितनी दूर है?`,
+    farA: (distance: string, from: string, to: string) =>
+      `सड़क से ${distance}। रास्ते और पिकअप की जगह के हिसाब से दूरी थोड़ी बदल सकती है; हर गाड़ी का किराया हमारे ${from} से ${to} कैब पेज पर है।`,
     questions: (name: string) => `${name} के बारे में सवाल`,
     bookMessage: (name: string) => `नमस्ते, मुझे ${name} घूमना है। तारीख: ___ , कितने लोग: ___`,
     plan: 'इस यात्रा की योजना बनाएँ',
