@@ -4,6 +4,7 @@ import { CatalogNotice } from '@/components/CatalogNotice';
 import { dict, localePath, type Locale } from '@/i18n';
 import { exists } from '@/i18n/pages';
 import { PLACES, fareCity, type Place } from '@/content/places';
+import { hmcPlaceLink } from '@/content/hmc-links';
 import { region } from '@/content/regions';
 import { cityName } from '@/content/cities';
 import { LINKABLE_ROUTES } from '@/content/routes/list';
@@ -100,6 +101,9 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
   const nearby = PLACES.filter((x) => x.slug !== place.slug && x.region === place.region).slice(0, 3);
   const others = nearby.length ? nearby : PLACES.filter((x) => x.slug !== place.slug && x.featured).slice(0, 3);
   const safari = SAFARI_PLACES.has(place.slug) && exists('/desert-safari', locale);
+  // The town's page (or the guide to it) on hellomycabs.com, only where one is open for indexing.
+  const hmc = hmcPlaceLink(place.slug);
+  const hmcText = hmc ? (hmc.kind === 'city' ? pt.hmcCity : pt.hmcGuide) : null;
 
   return (
     <>
@@ -138,6 +142,15 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
               {txt.intro.map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
               ))}
+              {hmc && hmcText ? (
+                <p data-hmc-link="">
+                  {hmcText.before}
+                  <a href={hmc.href} className="font-semibold text-link underline underline-offset-4">
+                    {hmcText.anchor(txt.name)}
+                  </a>
+                  {hmcText.after}
+                </p>
+              ) : null}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button variant="primary" href={bookCity ? '#book' : bookPlaceLink(txt.name, locale)}>

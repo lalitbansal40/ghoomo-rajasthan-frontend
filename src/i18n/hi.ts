@@ -133,6 +133,16 @@ export const hi: Dictionary = {
     questions: (name: string) => `${name} के बारे में सवाल`,
     bookMessage: (name: string) => `नमस्ते, मुझे ${name} घूमना है। तारीख: ___ , कितने लोग: ___`,
     plan: 'इस यात्रा की योजना बनाएँ',
+    hmcCity: {
+      before: 'घूमो राजस्थान, हैलो माय कैब की एक कंपनी है। यहाँ से आउटस्टेशन सफ़र के लिए ',
+      anchor: (name: string) => `हैलो माय कैब पर ${name} में कैब सर्विस`,
+      after: ' देखें।',
+    },
+    hmcGuide: {
+      before: 'घूमो राजस्थान, हैलो माय कैब की एक कंपनी है। वहाँ पहुँचने के रास्तों के लिए ',
+      anchor: (name: string) => `${name} कैसे पहुँचें — हैलो माय कैब की गाइड`,
+      after: ' पढ़ें।',
+    },
   },
   route: {
     title: (from: string, to: string) => `${from} से ${to} कैब`,
@@ -164,6 +174,11 @@ export const hi: Dictionary = {
     questions: (from: string, to: string) => `${from} से ${to} के बारे में सवाल`,
     beyondTitle: 'राजस्थान भी?',
     beyondLine: (n: number) => `क़िले, झीलें, मंदिर और रेगिस्तान — ${n} जगहें, हर जगह ड्राइवर के साथ गाड़ी।`,
+    hmc: {
+      before: 'घूमो राजस्थान, हैलो माय कैब की एक कंपनी है। ',
+      anchor: (from: string, to: string) => `हैलो माय कैब पर ${from} से ${to} वन-वे टैक्सी का किराया`,
+      after: ' भी देखें — उत्तर भारत में आउटस्टेशन कैब के लिए हमारी सहयोगी साइट।',
+    },
     dataOnly: (from: string, to: string) => `${from} से ${to} तक ड्राइवर के साथ गाड़ी, दरवाज़े से दरवाज़े तक। किराए वाले बॉक्स में गाड़ी चुनें और व्हाट्सऐप पर बुक करें।`,
     bookMessage: (from: string, to: string, car: string) => `नमस्ते, ${from} से ${to} के लिए कैब चाहिए, गाड़ी: ${car}। तारीख: ___ , कितने लोग: ___`,
     faq: {

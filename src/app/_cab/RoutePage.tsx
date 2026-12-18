@@ -6,6 +6,7 @@ import { LINKABLE_ROUTES, routeByPair, type GhoomoRoute } from '@/content/routes
 import { ROUTE_TEXT } from '@/content/routes/text';
 import { routeIndexable } from '@/content/routes/indexable';
 import { routeKey } from '@/lib/slug';
+import { hmcRouteHref } from '@/content/hmc-links';
 import { cityName, routeEndName } from '@/content/cities';
 import { PLACES, placeForCity } from '@/content/places';
 import { region } from '@/content/regions';
@@ -89,6 +90,8 @@ export async function RoutePage({ route, locale }: { route: GhoomoRoute; locale:
     .sort((a, b) => Number(b.rajasthan === 'both') - Number(a.rajasthan === 'both'))
     .slice(0, 6);
   const arriving = placeForCity(route.drop);
+  // The same road on hellomycabs.com, only where it has a page open for indexing.
+  const hmcHref = hmcRouteHref(route.pickup, route.drop);
 
   const faq = routeFaq(from, to, oneway, roundtrip, locale);
   const roundLow = roundtrip?.rows.filter((r) => !r.van).sort((a, b) => a.rupees - b.rupees)[0];
@@ -131,6 +134,15 @@ export async function RoutePage({ route, locale }: { route: GhoomoRoute; locale:
               {(text?.intro ?? [rt.dataOnly(from, to)]).map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
               ))}
+              {hmcHref ? (
+                <p data-hmc-link="">
+                  {rt.hmc.before}
+                  <a href={hmcHref} className="font-semibold text-link underline underline-offset-4">
+                    {rt.hmc.anchor(from, to)}
+                  </a>
+                  {rt.hmc.after}
+                </p>
+              ) : null}
             </div>
           </div>
           <section aria-labelledby="fares" className="rounded-[var(--radius-lg)] bg-soft p-4 ring-1 ring-edge/60 sm:p-5">

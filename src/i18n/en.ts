@@ -129,6 +129,17 @@ export const en = {
     questions: (name: string) => `Questions about ${name}`,
     bookMessage: (name: string) => `Namaste, I want to visit ${name}. Date: ___ , people: ___`,
     plan: 'Plan this trip',
+    /** One body link to the town's page on hellomycabs.com, where there is one (content/hmc-links.ts). */
+    hmcCity: {
+      before: 'Ghoomo Rajasthan is a Hello My Cab company — for outstation trips from here, see ',
+      anchor: (name: string) => `cab service in ${name} on Hello My Cab`,
+      after: '.',
+    },
+    hmcGuide: {
+      before: 'Ghoomo Rajasthan is a Hello My Cab company — for the ways to get there, read ',
+      anchor: (name: string) => `how to reach ${name}, a guide on Hello My Cab`,
+      after: '.',
+    },
   },
   route: {
     title: (from: string, to: string) => `${from} to ${to} cab`,
@@ -160,6 +171,12 @@ export const en = {
     questions: (from: string, to: string) => `Questions about ${from} to ${to}`,
     beyondTitle: 'Rajasthan too?',
     beyondLine: (n: number) => `Forts, lakes, temples and the desert — ${n} places, a car and driver to each.`,
+    /** One body link to the same road on hellomycabs.com, where it has a page (content/hmc-links.ts). */
+    hmc: {
+      before: 'Ghoomo Rajasthan is a Hello My Cab company — see also the ',
+      anchor: (from: string, to: string) => `${from} to ${to} one-way taxi fare on Hello My Cab`,
+      after: ', our sister site for outstation cabs across North India.',
+    },
     dataOnly: (from: string, to: string) => `A car with a driver from ${from} to ${to}, door to door. Choose the car in the fare box to book it on WhatsApp.`,
     bookMessage: (from: string, to: string, car: string) => `Namaste, I need a cab from ${from} to ${to}, car: ${car}. Date: ___ , people: ___`,
     faq: {
