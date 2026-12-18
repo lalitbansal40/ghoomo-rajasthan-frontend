@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { dict, localePath, type Locale } from '@/i18n';
 import { cityName } from '@/content/cities';
 import { loginHref } from '@/lib/account';
@@ -20,6 +21,7 @@ export function MyBookings({ locale }: { locale: Locale }) {
   const t = dict(locale).myBookings;
   const a = dict(locale).account;
   const b = dict(locale).booking;
+  const router = useRouter();
   const [state, setState] = useState<'loading' | 'signedOut' | 'ready' | 'error'>('loading');
   const [rows, setRows] = useState<Row[]>([]);
 
@@ -54,7 +56,8 @@ export function MyBookings({ locale }: { locale: Locale }) {
       {state === 'signedOut' ? (
         <section className="rounded-xl border border-edge bg-surface p-5 shadow-card sm:p-7">
           <p>{a.signInToSee}</p>
-          <a href={loginHref(locale, localePath('/my-bookings', locale))} className="mt-4 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white hover:bg-primary-hover">{a.login}</a>
+          {/* A button, not a link to /login?next=… — those URLs are kept out of crawling (AccountButton). */}
+          <button type="button" onClick={() => router.push(loginHref(locale, localePath('/my-bookings', locale)))} className="mt-4 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-white hover:bg-primary-hover">{a.login}</button>
         </section>
       ) : null}
       {state === 'error' ? <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">{t.loadError}</p> : null}

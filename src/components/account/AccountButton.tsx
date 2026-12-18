@@ -2,7 +2,7 @@
 
 import { HEADER_PANEL, openHeaderPanel } from '@/lib/header-panel';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import type { Dictionary } from '@/i18n/en';
@@ -15,6 +15,7 @@ import { loginHref } from '@/lib/account';
  */
 export function AccountButton({ locale, travel, t }: { locale: Locale; travel: boolean; /** From the header (server). */ t: Pick<Dictionary['account'], 'login' | 'menu' | 'myBookings' | 'tripRequests' | 'logout'> }) {
   const path = usePathname() ?? '/';
+  const router = useRouter();
   const [user, setUser] = useState<{ name: string; phone: string } | null>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -40,7 +41,9 @@ export function AccountButton({ locale, travel, t }: { locale: Locale; travel: b
 
   const round = 'grid h-11 w-11 place-items-center rounded-full border-2 border-link text-link hover:bg-tint';
   if (!user) {
-    return <a href={loginHref(locale, path)} aria-label={t.login} className={round}><Icon name="users" size={20} /></a>;
+    // A button, not a link: every page's own /login?next=… would be a crawlable URL, and Search
+    // Console listed 54 of them as "Excluded by noindex" (18 Dec 2026). /login stays noindex.
+    return <button type="button" onClick={() => router.push(loginHref(locale, path))} aria-label={t.login} className={round}><Icon name="users" size={20} /></button>;
   }
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST', cache: 'no-store' }).catch(() => undefined);

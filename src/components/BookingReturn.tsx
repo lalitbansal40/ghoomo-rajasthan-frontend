@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { getGhoomo, postGhoomo } from '@/lib/api';
 import { dict, type Locale } from '@/i18n';
 import { cityName } from '@/content/cities';
+import { loginHref } from '@/lib/account';
 
 type View = {
   booking: {
@@ -16,6 +18,7 @@ type View = {
 };
 export function BookingReturn({ id, locale }: { id: string; locale: Locale }) {
   const t = dict(locale).booking;
+  const router = useRouter();
   const [token, setToken] = useState<string | null>(null);
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState(false);
@@ -111,7 +114,7 @@ export function BookingReturn({ id, locale }: { id: string; locale: Locale }) {
   const canRetry = !view?.paid && (status === 'PAYMENT_PENDING' || status === 'PAYMENT_FAILED');
   const canCancel = status !== undefined && ['PAYMENT_PENDING', 'PAYMENT_FAILED', 'CONFIRMED', 'DRIVER_ASSIGNED'].includes(status) && cancelState !== 'done';
   const dateWords = (d: string) => new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(`${d}T12:00:00+05:30`));
-  const loginHref = `${locale === 'hi' ? '/hi' : ''}/login?next=${encodeURIComponent(`/booking/${id}`)}`;
+  const loginUrl = loginHref(locale, `/booking/${id}`);
   const vehicles: Record<string, string> = { hatchback: t.hatchback, dzire: t.dzire, ertiga: t.ertiga, crysta: t.crysta, tt_12: t.tt12, tt_14: t.tt14, tt_16: t.tt16, urbania: t.urbania };
   return <section className="mx-auto w-full max-w-2xl rounded-2xl border border-link/20 bg-surface p-5 shadow-card sm:p-8">
     <h1 className="text-h1 text-link">{title}</h1>
@@ -145,7 +148,8 @@ export function BookingReturn({ id, locale }: { id: string; locale: Locale }) {
     {view ? <div className="mt-6 flex flex-wrap gap-3">
       <button type="button" onClick={share} className="min-h-12 rounded-full border-2 border-link px-5 font-semibold text-link hover:bg-tint">{copied ? t.copied : t.share}</button>
       {canCancel && signedIn ? <button type="button" onClick={cancel} disabled={cancelState === 'busy'} className="min-h-12 rounded-full border-2 border-accent px-5 font-semibold text-accent hover:bg-error-surface disabled:opacity-60">{cancelState === 'busy' ? t.cancelling : t.cancel}</button> : null}
-      {canCancel && !signedIn ? <a href={loginHref} className="inline-flex min-h-12 items-center font-semibold text-link underline">{t.signInToCancel}</a> : null}
+      {/* A button, not a link to /login?next=… — those URLs are kept out of crawling (AccountButton). */}
+      {canCancel && !signedIn ? <button type="button" onClick={() => router.push(loginUrl)} className="inline-flex min-h-12 items-center font-semibold text-link underline">{t.signInToCancel}</button> : null}
     </div> : null}
     {cancelState === 'done' ? <p role="status" className="mt-3 rounded-lg bg-soft p-3 text-sm">{t.cancelDone}</p> : null}
     {cancelState === 'error' ? <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{t.cancelError}</p> : null}
