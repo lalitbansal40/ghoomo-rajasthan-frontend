@@ -37,6 +37,18 @@ test('the plan rows come out of the template as written', () => {
   assert.equal(placeTitle(bySlug('bikaner'), 'en'), 'Bikaner: places to visit, best time, how to reach');
   assert.equal(whenShort('October to March. The Camel Festival is held in January.', 'en'), 'October to March');
   assert.equal(whenShort('अक्टूबर से मार्च। ऊँट उत्सव जनवरी में होता है।', 'hi'), 'अक्टूबर से मार्च');
+  assert.equal(whenShort(bySlug('jaipur').en.when, 'en'), 'October to March');
+  assert.equal(whenShort(bySlug('mount-abu').en.when, 'en'), 'all year');
+  assert.equal(whenShort(bySlug('mount-abu').hi.when, 'hi'), 'पूरे साल');
+  assert.equal(whenShort('Whenever the river is full.', 'en'), null);
+});
+
+test('descriptions: a clean best time or none, and no generic sight names', () => {
+  for (const p of PLACES) {
+    const en = placeDescription(p, 'en');
+    assert.ok(!/Best time: [^.]*\b(is|which)\b/.test(en), `${p.slug}: ${en}`);
+    assert.ok(!/(: |, )The [a-z]+(,|\.)/.test(en), `${p.slug}: ${en}`);
+  }
 });
 
 test('nearby: the six nearest on the map, never the place itself', () => {

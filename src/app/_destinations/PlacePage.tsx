@@ -42,6 +42,12 @@ import {
 } from '@/components/ui';
 import { PageScene } from '@/components/scene/PageScene';
 
+/**
+ * Where a place's "X se Y kitni door" question starts, in order: Jaipur, the hub most searches
+ * start from; for Jaipur itself, Delhi ("delhi se jaipur kitni door"). Then the first road listed.
+ */
+const FAR_FROM = ['JAIPUR', 'DELHI'];
+
 /** The places whose desert safari is sold on /desert-safari (anchors there by the same slug). */
 export const SAFARI_PLACES = new Set(['jaisalmer', 'bikaner', 'pushkar', 'osian']);
 
@@ -80,6 +86,12 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
         .slice(0, 6)
     : [];
   const roadFares = await Promise.all(roads.map((r) => routeFares(r).then((f) => ({ r, f }))));
+  // The road the "how far" question asks about: from FAR_FROM when such a road exists, even if
+  // it is not among the six cards (Delhi → Jaipur is not); else the first card with km.
+  const farFrom = showRoads
+    ? FAR_FROM.map((key) => LINKABLE_ROUTES.find((r) => r.pickup === key && r.drop === place.cityKey)).filter((r) => !!r)
+    : [];
+  const farFares = await Promise.all(farFrom.map((r) => roadFares.find((x) => x.r.slug === r.slug) ?? routeFares(r).then((f) => ({ r, f }))));
 
   const tours = packagesFor(place.key).map((x) => pkgIn(x, locale));
   // The city a car is booked from here — the place's own, or the nearest one with fares.
@@ -91,10 +103,11 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
   const hmc = hmcPlaceLink(place.slug);
   const hmcText = hmc ? (hmc.kind === 'city' ? pt.hmcCity : pt.hmcGuide) : null;
 
-  // The questions: where it is (only where the place has the line), how far by road from the
-  // first road here (the backend's km only — no km, no question), then the place's own five.
-  // The same list feeds the FAQPage JSON-LD, so what is shown and what is marked up match.
-  const far = roadFares.find(({ f }) => f.oneway?.km);
+  // The questions: where it is (only where the place has the line), how far by road (the
+  // backend's km only — no km, no question), then the place's own five. The road asked about
+  // starts where most people search from (FAR_FROM). The same list feeds the FAQPage JSON-LD,
+  // so what is shown and what is marked up match.
+  const far = farFares.find(({ f }) => f.oneway?.km) ?? roadFares.find(({ f }) => f.oneway?.km);
   const faq = [
     ...(txt.where ? [{ q: pt.whereQ(txt.name), a: txt.where }] : []),
     ...(far && far.f.oneway?.km && place.nearest?.how !== 'roundTrip'

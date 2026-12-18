@@ -38,15 +38,32 @@ export function placeTitle(place: Place, locale: Locale): string {
   return first(list, TITLE_MAX) ?? `${name}: places to visit`;
 }
 
-/** "When to go", up to its first full stop, colon or semicolon: "अक्टूबर से मार्च", "October to March". */
-export function whenShort(when: string, locale: Locale): string {
-  const cut = when.split(locale === 'hi' ? /[।:;]/ : /[.:;]/)[0];
-  return cut.trim().replace(/,$/, '');
+const MONTHS = {
+  en: 'January|February|March|April|May|June|July|August|September|October|November|December',
+  hi: 'जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर',
+};
+
+/**
+ * "When to go" as a clean phrase for a search line: a month range from its first sentence
+ * ("अक्टूबर से मार्च", "October to March"), or "all year" / "पूरे साल" — and null when the first
+ * sentence is neither, so the line leaves the best time out rather than cut a sentence oddly.
+ */
+export function whenShort(when: string, locale: Locale): string | null {
+  const head = when.split(locale === 'hi' ? /[।:;]/ : /[.:;]/)[0].trim();
+  const m = MONTHS[locale];
+  const range = head.match(new RegExp(locale === 'hi' ? `(${m})\\s+से\\s+(${m})` : `(${m})\\s+to\\s+(${m})`));
+  if (range) return range[0];
+  if (locale === 'hi' ? /^पूरे साल/.test(head) : /^All year/i.test(head)) return locale === 'hi' ? 'पूरे साल' : 'all year';
+  return null;
 }
 
-/** The first sights by name, any bracket dropped: "जैसलमेर क़िला (सोनार क़िला)" → "जैसलमेर क़िला". */
+/**
+ * The sights a search line names: not a generic one ("The village", "The wall", "The valley" —
+ * an English name of "The" and one plain word, and the same place in the Hindi list), first n.
+ */
 function sights(place: Place, locale: Locale, n: number): string {
   return place[locale].see
+    .filter((_, i) => !/^The [a-z]+$/.test(place.en.see[i]?.name ?? ''))
     .slice(0, n)
     .map((s) => s.name.replace(/\s*\(.*?\)/g, '').trim())
     .join(', ');
@@ -61,11 +78,11 @@ export function placeDescription(place: Place, locale: Locale): string {
   for (const n of [3, 2, 1]) {
     const see = sights(place, locale, n);
     if (locale === 'hi') {
-      const lead = `${t.name} में घूमने की जगहें: ${see}। सही समय: ${when}।`;
+      const lead = `${t.name} में घूमने की जगहें: ${see}।` + (when ? ` सही समय: ${when}।` : '');
       if (where) list.push(`${lead} कहाँ है, कैसे पहुँचें, कितने दिन और ड्राइवर के साथ गाड़ी।`);
       list.push(`${lead} कैसे पहुँचें, कितने दिन, और गाड़ी।`, lead);
     } else {
-      const lead = `Places to visit in ${t.name}: ${see}. Best time: ${when}.`;
+      const lead = `Places to visit in ${t.name}: ${see}.` + (when ? ` Best time: ${when}.` : '');
       if (where) list.push(`${lead} Where it is, how to reach, how many days, and a car with driver.`);
       list.push(`${lead} How to reach, how many days, and a car with driver.`, `${lead} How to reach, how many days, and a car.`, lead);
     }
