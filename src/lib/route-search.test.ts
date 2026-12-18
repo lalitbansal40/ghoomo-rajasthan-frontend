@@ -41,3 +41,8 @@ test('descriptions: lower-case "about", only what the page has, at most 155', ()
   assert.ok(len(hi) <= 155 && len(en) <= 155);
   assert.equal(routeSearchDescription({ from: 'Kota', to: 'Jaipur', km: 246, measured: false, fare: null, locale: 'en', onTheWay: true, roundTrip: true }), null);
 });
+
+test('a description drops the bracket before it drops what the page has', () => {
+  const d = routeSearchDescription({ from: 'Jaipur', to: 'Ranthambore (Sawai Madhopur)', km: 148, measured: false, fare: '₹2,300', locale: 'en', onTheWay: false, roundTrip: true });
+  assert.equal(d, 'Jaipur to Ranthambore cab, one way: about 148 km by road, from ₹2,300. See the fare for every car before you book, tolls and the round trip.');
+});

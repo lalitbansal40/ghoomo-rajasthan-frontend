@@ -64,14 +64,25 @@ export function routeSearchTitle(f: RouteSearchFacts): string | null {
  */
 export function routeSearchDescription(f: RouteSearchFacts & { onTheWay: boolean; roundTrip: boolean }): string | null {
   if (!f.fare) return null;
-  const { from, to, km, measured, fare } = f;
+  const { km, measured, fare } = f;
+  const names: Array<[string, string]> = [[f.from, f.to]];
+  if (unbracket(f.from) !== f.from || unbracket(f.to) !== f.to) names.push([unbracket(f.from), unbracket(f.to)]);
+  const list: string[] = [];
   if (f.locale === 'hi') {
-    const lead = km ? `${from} से ${to} कैब: ${distanceCopy(km, 'hi', measured)}, किराया ${fare} से` : `${from} से ${to} कैब: किराया ${fare} से`;
     const tail = f.onTheWay ? 'रास्ते में क्या देखें, टोल और व्हाट्सऐप पर बुकिंग।' : 'टोल और व्हाट्सऐप पर बुकिंग।';
-    return first([`${lead} — हर गाड़ी का किराया पहले देखें। ${tail}`, `${lead} — हर गाड़ी का किराया पहले देखें।`], DESC_MAX);
+    for (const full of [true, false])
+      for (const [from, to] of names) {
+        const lead = km ? `${from} से ${to} कैब: ${distanceCopy(km, 'hi', measured)}, किराया ${fare} से` : `${from} से ${to} कैब: किराया ${fare} से`;
+        list.push(full ? `${lead} — हर गाड़ी का किराया पहले देखें। ${tail}` : `${lead} — हर गाड़ी का किराया पहले देखें।`);
+      }
+    return first(list, DESC_MAX);
   }
-  const lead = km ? `${from} to ${to} cab, one way: ${distanceCopy(km, 'en', measured, true)}, from ${fare}.` : `${from} to ${to} cab, one way, from ${fare}.`;
   const items = [f.onTheWay ? 'sights on the way' : null, 'tolls', f.roundTrip ? 'the round trip' : null].filter((x): x is string => !!x);
-  const list = items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
-  return first([`${lead} See the fare for every car before you book, ${list}.`, `${lead} See the fare for every car before you book.`], DESC_MAX);
+  const things = items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
+  for (const full of [true, false])
+    for (const [from, to] of names) {
+      const lead = km ? `${from} to ${to} cab, one way: ${distanceCopy(km, 'en', measured, true)}, from ${fare}.` : `${from} to ${to} cab, one way, from ${fare}.`;
+      list.push(full ? `${lead} See the fare for every car before you book, ${things}.` : `${lead} See the fare for every car before you book.`);
+    }
+  return first(list, DESC_MAX);
 }
