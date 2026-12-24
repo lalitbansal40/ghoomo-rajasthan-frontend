@@ -1,5 +1,6 @@
 import { api, type RouteSummary } from '@/lib/api';
 import { cityTitle } from '@/lib/slug';
+import { kmShown } from '@/lib/km-guard';
 import { CITY_HI } from './destinations';
 import type { Locale } from '@/i18n';
 
@@ -47,7 +48,8 @@ export async function popularRoutes(locale: Locale): Promise<PopularRoute[]> {
         drop: d,
         from: nameIn(p, locale),
         to: nameIn(d, locale),
-        km: r.distanceKm,
+        // Not shown where the backend's estimate is off the road distance (content/km-unverified.ts).
+        km: kmShown(p, d, r.distanceMeasured) ? r.distanceKm : null,
         fromRupees: r.fromRupees,
         fixed: r.fixed,
       },
