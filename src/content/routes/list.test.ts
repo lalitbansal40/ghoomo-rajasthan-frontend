@@ -6,7 +6,12 @@ import { CITY_HI } from '../cities.ts';
 
 test('every Hello My Cab route, and the 28 of our own', () => {
   assert.equal(ROUTES.filter((r) => r.source === 'hmc').length, HMC_ROUTES.length);
-  assert.equal(ROUTES.filter((r) => r.source === 'ghoomo').length, 28);
+  // The 28 of our own, less those the backend now publishes itself (routes:sync 25 Dec 2026:
+  // Jaipur–Bikaner, Jodhpur–Jaisalmer, Udaipur–Jodhpur) — never a road twice.
+  const hmcPairs = new Set(HMC_ROUTES.map((r) => `${r.pickup}>${r.drop}`));
+  const ours = ROUTES.filter((r) => r.source === 'ghoomo');
+  assert.ok(ours.every((r) => !hmcPairs.has(`${r.pickup}>${r.drop}`)));
+  assert.equal(ours.length, 25);
 });
 
 test('slugs are unique, and no route goes nowhere', () => {

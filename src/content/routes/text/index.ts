@@ -2,6 +2,7 @@ import { RAJASTHAN } from './rajasthan.ts';
 import { TOURIST } from './tourist.ts';
 import { ONE_END } from './one-end.ts';
 import { BEYOND } from './beyond.ts';
+import { KHATU } from './khatu.ts';
 import type { RouteText } from './types.ts';
 
 export type { RouteText } from './types.ts';
@@ -20,4 +21,4 @@ export type { RouteText } from './types.ts';
  * Keyed PICKUP-DROP with the backend's city keys (lib/slug.ts routeKey). Written in batches
  * (Phase 3): the Rajasthan roads, the tourist roads, one end in Rajasthan, beyond Rajasthan.
  */
-export const ROUTE_TEXT: Record<string, RouteText> = { ...RAJASTHAN, ...TOURIST, ...ONE_END, ...BEYOND };
+export const ROUTE_TEXT: Record<string, RouteText> = { ...RAJASTHAN, ...TOURIST, ...ONE_END, ...BEYOND, ...KHATU };

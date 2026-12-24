@@ -78,10 +78,13 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
   // A day out from a bigger town: the per-km rates the round trip is billed at.
   const perKm = place.nearest?.how === 'roundTrip' ? await roundtripRates() : null;
 
-  // Roads that end here — only once the cab pages exist (Step 3), never a link to a 404.
-  const showRoads = exists('/cab/x', locale) && place.cityKey;
+  // Roads that end here — only once the cab pages exist (Step 3), never a link to a 404. The
+  // road's end is the place's own city, or the place itself where the backend prices it as one
+  // (KHATU_SHYAM_JI, 25 Dec 2026) — the same match as placeForCity.
+  const roadEnd = place.cityKey ?? place.key;
+  const showRoads = exists('/cab/x', locale) && LINKABLE_ROUTES.some((r) => r.drop === roadEnd);
   const roads = showRoads
-    ? LINKABLE_ROUTES.filter((r) => r.drop === place.cityKey)
+    ? LINKABLE_ROUTES.filter((r) => r.drop === roadEnd)
         .sort((a, b) => Number(b.pickup === 'JAIPUR') - Number(a.pickup === 'JAIPUR') || Number(a.rajasthan !== 'both') - Number(b.rajasthan !== 'both'))
         .slice(0, 6)
     : [];
@@ -89,7 +92,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
   // The road the "how far" question asks about: from FAR_FROM when such a road exists, even if
   // it is not among the six cards (Delhi → Jaipur is not); else the first card with km.
   const farFrom = showRoads
-    ? FAR_FROM.map((key) => LINKABLE_ROUTES.find((r) => r.pickup === key && r.drop === place.cityKey)).filter((r) => !!r)
+    ? FAR_FROM.map((key) => LINKABLE_ROUTES.find((r) => r.pickup === key && r.drop === roadEnd)).filter((r) => !!r)
     : [];
   const farFares = await Promise.all(farFrom.map((r) => roadFares.find((x) => x.r.slug === r.slug) ?? routeFares(r).then((f) => ({ r, f }))));
 

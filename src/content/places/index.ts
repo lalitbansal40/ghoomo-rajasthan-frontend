@@ -83,7 +83,11 @@ export const placeBySlug = (slug: string) => bySlug.get(slug) ?? null;
 /** By a tour's city id (content/packages `cities`) — usually the backend city key. */
 export const placeByKey = (key: string) => PLACES.find((p) => p.key === key) ?? null;
 /** The place a cab route's drop is — by the backend key its fare is under. */
-export const placeForCity = (cityKey: string) => PLACES.find((p) => p.cityKey === cityKey) ?? null;
+/**
+ * The place a backend city is the stop for: by its `cityKey`, else a place whose own key the
+ * backend also prices as a city (Khatu Shyam ji: KHATU_SHYAM_JI roads, routes:sync 25 Dec 2026).
+ */
+export const placeForCity = (cityKey: string) => PLACES.find((p) => p.cityKey === cityKey) ?? PLACES.find((p) => !p.cityKey && p.key === cityKey) ?? null;
 export const placesIn = (region: RegionKey) => PLACES.filter((p) => p.region === region);
 /** The backend city whose local fare a place shows. */
 export const fareCity = (p: Place) => p.cityKey ?? p.nearest?.cityKey ?? null;

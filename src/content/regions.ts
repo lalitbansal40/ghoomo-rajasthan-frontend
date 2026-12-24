@@ -74,10 +74,12 @@ export const region = (key: RegionKey) => REGIONS.find((r) => r.key === key)!;
 /** The region of every backend city a route starts or ends in. Not in here → not in Rajasthan. */
 export const CITY_REGION: Record<string, RegionKey> = {
   JAIPUR: 'dhoondhar',
+  JAIPUR_AIRPORT: 'dhoondhar',
   SAMBHAR: 'dhoondhar',
   SIKAR: 'shekhawati',
   MANDAWA: 'shekhawati',
   REENGUS: 'shekhawati',
+  KHATU_SHYAM_JI: 'shekhawati',
   SUJANGARH: 'shekhawati',
   ALWAR: 'braj',
   BHARATPUR: 'braj',

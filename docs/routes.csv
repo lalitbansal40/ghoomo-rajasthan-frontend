@@ -1,22 +1,41 @@
 pickup_key,drop_key,from,to,km,rajasthan,fixed_fare,ghoomo_text_written
 AJMER,JAIPUR,Ajmer,Jaipur,163,both,yes,no
+AJMER,JAIPUR_AIRPORT,Ajmer,Jaipur Airport (JAI),161,both,yes,no
 AJMER,KOTA,Ajmer,Kota,240,both,yes,no
 AJMER,SIKAR,Ajmer,Sikar,180,both,yes,no
 JAIPUR,AJMER,Jaipur,Ajmer,163,both,yes,no
-JAIPUR,JODHPUR,Jaipur,Jodhpur,371,both,no,no
+JAIPUR,BIKANER,Jaipur,Bikaner,356,both,yes,no
+JAIPUR,JODHPUR,Jaipur,Jodhpur,371,both,yes,no
+JAIPUR,KHATU_SHYAM_JI,Jaipur,Khatu Shyam Ji,82,both,yes,no
 JAIPUR,KOTA,Jaipur,Kota,246,both,yes,no
 JAIPUR,SIKAR,Jaipur,Sikar,131,both,yes,no
-JAIPUR,UDAIPUR,Jaipur,Udaipur,432,both,no,no
+JAIPUR,UDAIPUR,Jaipur,Udaipur,432,both,yes,no
+JAIPUR_AIRPORT,AJMER,Jaipur Airport (JAI),Ajmer,161,both,yes,no
+JAIPUR_AIRPORT,KHATU_SHYAM_JI,Jaipur Airport (JAI),Khatu Shyam Ji,94,both,yes,no
+JAIPUR_AIRPORT,KOTA,Jaipur Airport (JAI),Kota,233,both,yes,no
+JAIPUR_AIRPORT,SIKAR,Jaipur Airport (JAI),Sikar,143,both,yes,no
+JAISALMER,JODHPUR,Jaisalmer,Jodhpur,291,both,no,no
 JODHPUR,JAIPUR,Jodhpur,Jaipur,371,both,no,no
+JODHPUR,JAISALMER,Jodhpur,Jaisalmer,291,both,no,no
+JODHPUR,UDAIPUR,Jodhpur,Udaipur,256,both,no,no
+KHATU_SHYAM_JI,JAIPUR,Khatu Shyam Ji,Jaipur,82,both,yes,no
+KHATU_SHYAM_JI,JAIPUR_AIRPORT,Khatu Shyam Ji,Jaipur Airport (JAI),94,both,yes,no
 KOTA,AJMER,Kota,Ajmer,240,both,yes,no
 KOTA,JAIPUR,Kota,Jaipur,246,both,yes,no
+KOTA,JAIPUR_AIRPORT,Kota,Jaipur Airport (JAI),233,both,yes,no
+KOTA,JAISALMER,Kota,Jaisalmer,689,both,yes,no
+KOTA,JODHPUR,Kota,Jodhpur,399,both,yes,no
 KOTA,SIKAR,Kota,Sikar,359,both,yes,no
+KOTA,UDAIPUR,Kota,Udaipur,297,both,yes,no
 SIKAR,AJMER,Sikar,Ajmer,180,both,yes,no
 SIKAR,JAIPUR,Sikar,Jaipur,131,both,yes,no
+SIKAR,JAIPUR_AIRPORT,Sikar,Jaipur Airport (JAI),143,both,yes,no
 SIKAR,KOTA,Sikar,Kota,359,both,yes,no
 UDAIPUR,JAIPUR,Udaipur,Jaipur,432,both,no,no
+UDAIPUR,JODHPUR,Udaipur,Jodhpur,256,both,no,no
 AGRA,AJMER,Agra,Ajmer,448,one end,yes,no
 AGRA,JAIPUR,Agra,Jaipur,289,one end,yes,no
+AGRA,JAIPUR_AIRPORT,Agra,Jaipur Airport (JAI),288,one end,yes,no
 AGRA,KOTA,Agra,Kota,398,one end,yes,no
 AGRA,SIKAR,Agra,Sikar,374,one end,yes,no
 AJMER,AGRA,Ajmer,Agra,448,one end,yes,no
@@ -31,10 +50,14 @@ CHANDIGARH,KOTA,Chandigarh,Kota,807,one end,yes,no
 CHANDIGARH,SIKAR,Chandigarh,Sikar,497,one end,yes,no
 DELHI,AJMER,Delhi,Ajmer,455,one end,yes,no
 DELHI,JAIPUR,Delhi,Jaipur,306,one end,yes,no
+DELHI,JAIPUR_AIRPORT,Delhi,Jaipur Airport (JAI),315,one end,yes,no
+DELHI,KHATU_SHYAM_JI,Delhi,Khatu Shyam Ji,294,one end,yes,no
 DELHI,KOTA,Delhi,Kota,522,one end,yes,no
 DELHI,SIKAR,Delhi,Sikar,302,one end,yes,no
 DELHI_AIRPORT,AJMER,Delhi Airport (IGI),Ajmer,439,one end,yes,no
 DELHI_AIRPORT,JAIPUR,Delhi Airport (IGI),Jaipur,291,one end,yes,no
+DELHI_AIRPORT,JAIPUR_AIRPORT,Delhi Airport (IGI),Jaipur Airport (JAI),300,one end,yes,no
+DELHI_AIRPORT,KHATU_SHYAM_JI,Delhi Airport (IGI),Khatu Shyam Ji,278,one end,yes,no
 DELHI_AIRPORT,KOTA,Delhi Airport (IGI),Kota,509,one end,yes,no
 DELHI_AIRPORT,SIKAR,Delhi Airport (IGI),Sikar,285,one end,yes,no
 HARIDWAR,AJMER,Haridwar,Ajmer,676,one end,yes,no
@@ -47,6 +70,11 @@ JAIPUR,DELHI,Jaipur,Delhi,306,one end,yes,no
 JAIPUR,DELHI_AIRPORT,Jaipur,Delhi Airport (IGI),291,one end,yes,no
 JAIPUR,HARIDWAR,Jaipur,Haridwar,533,one end,yes,no
 JAIPUR,NOIDA,Jaipur,Noida,312,one end,yes,no
+JAIPUR_AIRPORT,AGRA,Jaipur Airport (JAI),Agra,288,one end,yes,no
+JAIPUR_AIRPORT,DELHI,Jaipur Airport (JAI),Delhi,315,one end,yes,no
+JAIPUR_AIRPORT,DELHI_AIRPORT,Jaipur Airport (JAI),Delhi Airport (IGI),300,one end,yes,no
+KHATU_SHYAM_JI,DELHI,Khatu Shyam Ji,Delhi,294,one end,yes,no
+KHATU_SHYAM_JI,DELHI_AIRPORT,Khatu Shyam Ji,Delhi Airport (IGI),278,one end,yes,no
 KOTA,AGRA,Kota,Agra,398,one end,yes,no
 KOTA,CHANDIGARH,Kota,Chandigarh,807,one end,yes,no
 KOTA,DELHI,Kota,Delhi,522,one end,yes,no

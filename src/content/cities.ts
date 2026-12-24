@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n';
  */
 const CITY_EN: Record<string, string> = {
   DELHI_AIRPORT: 'Delhi Airport (IGI)',
+  KHATU_SHYAM_JI: 'Khatu Shyam ji',
 };
 
 // Hindi of the city names — owner to read.
@@ -36,6 +37,8 @@ export const CITY_HI: Record<string, string> = {
   SAMBHAR: 'सांभर',
   REENGUS: 'रींगस',
   SUJANGARH: 'सुजानगढ़',
+  KHATU_SHYAM_JI: 'खाटू श्याम जी',
+  JAIPUR_AIRPORT: 'जयपुर एयरपोर्ट',
   DAUSA: 'दौसा',
   SADRI: 'सादड़ी',
   DELHI: 'दिल्ली',
