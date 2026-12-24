@@ -189,7 +189,7 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
 
         {/* ── What to see ──────────────────────────────────────────────── */}
         <section className="mt-12">
-          <h2 className="text-h2 text-link">{pt.see}</h2>
+          <h2 className="text-h2 text-link">{pt.seeIn(txt.name)}</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {txt.see.map((s) => (
               <li key={s.name} className="rounded-[var(--radius-md)] bg-soft p-4 ring-1 ring-edge/60">
@@ -203,12 +203,12 @@ export async function PlacePage({ place, locale }: { place: Place; locale: Local
           </ul>
         </section>
 
-        {/* ── When, how long, getting there ────────────────────────────── */}
+        {/* ── When, how long, getting there — headed with the name, as searched (GSC 25 Dec 2026) ── */}
         <section className="mt-12 grid gap-4 md:grid-cols-3">
           {[
-            { icon: 'sun' as const, title: pt.when, body: txt.when },
-            { icon: 'calendar' as const, title: pt.howLong, body: txt.days },
-            { icon: 'mapPin' as const, title: pt.reach, body: txt.reach },
+            { icon: 'sun' as const, title: pt.whenIn(txt.name), body: txt.when },
+            { icon: 'calendar' as const, title: pt.daysIn(txt.name), body: txt.days },
+            { icon: 'mapPin' as const, title: pt.reachIn(txt.name), body: txt.reach },
           ].map((b) => (
             <div key={b.title} className="rounded-[var(--radius-md)] bg-tint p-5">
               <h2 className="text-h3 flex items-center gap-2 text-heading">

@@ -10,7 +10,7 @@ import { routeDescription, routeIndexable, routeNames } from './RoutePage';
 /**
  * A route page's title, description and robots. The title says what the page is in the words
  * people search, with the backend's km and lowest fare in it when the build has them
- * ("जयपुर से दिल्ली कैब/टैक्सी: लगभग 306 किमी, ₹3,200 से", "Kota to Jaipur Taxi: 246 km, One
+ * ("जयपुर से दिल्ली की दूरी लगभग 306 किमी, कैब/टैक्सी ₹3,200 से", "Kota to Jaipur Taxi: 246 km, One
  * Way from ₹2,950" — SEO plan 18 Dec 2026, P1-2). Without either number, the plain title
  * ("Jaipur to Udaipur cab") with as much after it as fits in 60 characters (with the
  * " · Ghoomo Rajasthan" the layout adds). A held route, or one without words of our own, is

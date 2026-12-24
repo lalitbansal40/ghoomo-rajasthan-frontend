@@ -149,6 +149,12 @@ export async function RoutePage({ route, locale }: { route: GhoomoRoute; locale:
               </p>
             ) : null}
             <div className="mt-6 space-y-4">
+              {/* The answer to "X to Y distance" in one line, from the numbers this page shows. */}
+              {oneway?.km ? (
+                <p data-answer="">
+                  {rt.answer(from, to, distanceCopy(oneway.km, locale, oneway.distanceMeasured, true), low ? formatRupees(low.rupees) : null, low?.label ?? '', oneway.gstPercent)}
+                </p>
+              ) : null}
               {(text?.intro ?? [rt.dataOnly(from, to)]).map((para) => (
                 <p key={para.slice(0, 24)}>{para}</p>
               ))}

@@ -117,6 +117,15 @@ export const en = {
     when: 'When to go',
     howLong: 'How long',
     reach: 'Getting there',
+    /**
+     * The section headings with the place's name, in the words people search (GSC 25 Dec 2026:
+     * "ajmer kab jana chahiye", "nathdwara mein kya hai", "nearest airport to nathdwara"). The
+     * text under each is the place's own (`see`, `when`, `days`, `reach`).
+     */
+    seeIn: (name: string) => `Places to visit in ${name}`,
+    whenIn: (name: string) => `Best time to visit ${name}`,
+    daysIn: (name: string) => `How many days for ${name}`,
+    reachIn: (name: string) => `How to reach ${name}: station and airport`,
     roadsHere: (name: string) => `Roads to ${name}`,
     carThere: (name: string) => `A car in ${name}`,
     carThereLine: 'A car and driver for the day, in town and around it.',
@@ -183,6 +192,13 @@ export const en = {
       anchor: (from: string, to: string) => `${from} to ${to} one-way taxi fare on Hello My Cab`,
       after: ', our sister site for outstation cabs across North India.',
     },
+    /**
+     * The answer line under the title, in the words of "X to Y distance" searches (GSC 25 Dec
+     * 2026): the backend's km (distanceCopy, "about" when estimated) and, when priced, the
+     * lowest one-way fare as the fare box shows it.
+     */
+    answer: (from: string, to: string, distance: string, fare: string | null, car: string, pct: number) =>
+      `${from} to ${to} is ${distance}.` + (fare ? ` A one-way cab costs from ${fare} (${car}), plus ${pct}% GST.` : ''),
     dataOnly: (from: string, to: string) => `A car with a driver from ${from} to ${to}, door to door. Choose the car in the fare box to book it on WhatsApp.`,
     bookMessage: (from: string, to: string, car: string) => `Namaste, I need a cab from ${from} to ${to}, car: ${car}. Date: ___ , people: ___`,
     faq: {

@@ -48,9 +48,17 @@ export function routeSearchTitle(f: RouteSearchFacts): string | null {
     const withFare: Array<(a: string, b: string) => string> = fare
       ? [(a, b) => `${a} से ${b} कैब/टैक्सी: ${fare} से`, (a, b) => `${a} से ${b} कैब: ${fare} से`]
       : [];
+    // Distance first (GSC 25 Dec 2026): what reaches the Hindi road pages is mostly "उदयपुर से
+    // बांसवाड़ा कितना किलोमीटर है" / "kota se sikar ki duri" — 5× the impressions of "cab/taxi"
+    // searches — and those pages drew 1 click from 2,282 impressions in a week under the
+    // "कैब/टैक्सी:" titles. The cab and the fare stay in the title after the distance.
+    const distFirst: Array<(a: string, b: string) => string> = [
+      ...(dist && fare ? [(a: string, b: string) => `${a} से ${b} की दूरी ${dist}, कैब/टैक्सी ${fare} से`, (a: string, b: string) => `${a} से ${b} की दूरी ${dist}, टैक्सी ${fare} से`, (a: string, b: string) => `${a} से ${b} की दूरी ${dist}, कैब ${fare} से`] : []),
+      ...(dist ? [(a: string, b: string) => `${a} से ${b} की दूरी ${dist}, कैब/टैक्सी किराया`] : []),
+    ];
     const both: Array<(a: string, b: string) => string> =
       dist && fare ? [(a, b) => `${a} से ${b} कैब/टैक्सी: ${dist}, ${fare} से`, (a, b) => `${a} से ${b} कैब: ${dist}, ${fare} से`] : [];
-    return ladder(f, [...both, ...withKm, ...withFare]);
+    return ladder(f, [...distFirst, ...both, ...withKm, ...withFare]);
   }
   const brand = ' · Ghoomo Rajasthan';
   const dist = km ? `${measured ? '' : 'about '}${km} km` : null;
@@ -91,7 +99,7 @@ export function routeSearchDescription(f: RouteSearchFacts & { onTheWay: boolean
     ];
     for (const tail of tails)
       for (const [from, to] of names) {
-        const lead = km ? `${from} से ${to} कैब: ${distanceCopy(km, 'hi', measured)}, किराया ${fare} से` : `${from} से ${to} कैब: किराया ${fare} से`;
+        const lead = km ? `${from} से ${to} की दूरी ${distanceCopy(km, 'hi', measured)}, कैब किराया ${fare} से` : `${from} से ${to} कैब: किराया ${fare} से`;
         list.push(`${lead} — हर गाड़ी का किराया पहले देखें।${tail ? ' ' + tail : ''}`);
       }
     return first(list, DESC_MAX);

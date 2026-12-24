@@ -121,6 +121,10 @@ export const hi: Dictionary = {
     when: 'कब जाएँ',
     howLong: 'कितने दिन',
     reach: 'कैसे पहुँचें',
+    seeIn: (name: string) => `${name} में घूमने की जगहें`,
+    whenIn: (name: string) => `${name} कब जाएँ: सही समय`,
+    daysIn: (name: string) => `${name} के लिए कितने दिन`,
+    reachIn: (name: string) => `${name} कैसे पहुँचें: स्टेशन और हवाई अड्डा`,
     roadsHere: (name: string) => `${name} तक के रास्ते`,
     carThere: (name: string) => `${name} में गाड़ी`,
     carThereLine: 'दिन भर के लिए ड्राइवर के साथ गाड़ी, शहर में और आस-पास।',
@@ -183,6 +187,8 @@ export const hi: Dictionary = {
       anchor: (from: string, to: string) => `हैलो माय कैब पर ${from} से ${to} वन-वे टैक्सी का किराया`,
       after: ' भी देखें — उत्तर भारत में आउटस्टेशन कैब के लिए हमारी सहयोगी साइट।',
     },
+    answer: (from: string, to: string, distance: string, fare: string | null, car: string, pct: number) =>
+      `${from} से ${to} की दूरी सड़क से ${distance} है।` + (fare ? ` एक तरफ़ की कैब ${fare} से (${car}), ऊपर से ${pct}% जीएसटी।` : ''),
     dataOnly: (from: string, to: string) => `${from} से ${to} तक ड्राइवर के साथ गाड़ी, दरवाज़े से दरवाज़े तक। किराए वाले बॉक्स में गाड़ी चुनें और व्हाट्सऐप पर बुक करें।`,
     bookMessage: (from: string, to: string, car: string) => `नमस्ते, ${from} से ${to} के लिए कैब चाहिए, गाड़ी: ${car}। तारीख: ___ , कितने लोग: ___`,
     faq: {
