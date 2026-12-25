@@ -59,5 +59,7 @@ export function baseMetadata(locale: Locale, title: string, description: string)
     openGraph: { type: 'website', siteName: 'Ghoomo Rajasthan', locale: LANG_TAG[locale].og, url: localePath('/', locale), images: [DEFAULT_SHARE_IMAGE] },
     twitter: { card: 'summary_large_image', images: [DEFAULT_SHARE_IMAGE.url] },
     robots: ROBOTS,
+    // Adspherio (ad network) site ownership check.
+    other: { 'adspherio-site-verification': 'wjDaStJ6OK4eJ2ZySgrTrw' },
   };
 }
